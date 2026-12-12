@@ -1,0 +1,194 @@
+/* Deeper Psychology — Zero-Cookie 0-EUR First-Party Reading Sensor (NVIDIA Spark) */
+(function () {
+  "use strict";
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+
+  var OWNER_KEY = "dp_owner_tag";
+  var AGENT_KEY = "dp_agent_tag";
+  var EP_CACHE_KEY = "dp_spark_ep_v1";
+
+  try {
+    var sp = new URLSearchParams(window.location.search || "");
+    var ow = (sp.get("owner") || "").toLowerCase();
+    if (ow === "roman" || ow === "1") {
+      localStorage.setItem(OWNER_KEY, "roman");
+      showOwnerToast("✅ Устройство помечено: Владелец (Роман). Ваши заходы не смешиваются со статистикой читателей.");
+    } else if (ow === "clear" || ow === "off") {
+      localStorage.removeItem(OWNER_KEY);
+      showOwnerToast("Метка владельца снята на этом устройстве.");
+    }
+    if (sp.get("dp_agent")) {
+      sessionStorage.setItem(AGENT_KEY, sp.get("dp_agent"));
+    }
+  } catch (e) {}
+
+  function showOwnerToast(msg) {
+    function render() {
+      var d = document.createElement("div");
+      d.textContent = msg;
+      d.style.cssText =
+        "position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99999;" +
+        "background:#142820;color:#faf7f2;padding:12px 20px;border-radius:10px;" +
+        "font:600 14px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;" +
+        "box-shadow:0 10px 28px rgba(0,0,0,0.22);max-width:92vw;text-align:center;";
+      document.body.appendChild(d);
+      setTimeout(function () {
+        if (d.parentNode) d.parentNode.removeChild(d);
+      }, 5500);
+    }
+    if (document.body) render();
+    else document.addEventListener("DOMContentLoaded", render);
+  }
+
+  var vid =
+    Math.random().toString(36).slice(2, 10) +
+    Date.now().toString(36).slice(-6);
+  var engagedMs = 0;
+  var lastVisibleTs = document.visibilityState === "visible" ? Date.now() : 0;
+  var maxScroll = 0;
+  var endpointUrl = "";
+
+  function calcScrollPct() {
+    var doc = document.documentElement;
+    var body = document.body || {};
+    var scrollTop = window.pageYOffset || doc.scrollTop || body.scrollTop || 0;
+    var winH = window.innerHeight || doc.clientHeight || 1;
+    var fullH = Math.max(
+      body.scrollHeight || 0,
+      doc.scrollHeight || 0,
+      winH
+    );
+    if (fullH <= winH + 40) return 100;
+    var pct = Math.round(((scrollTop + winH) / fullH) * 100);
+    return Math.max(0, Math.min(100, pct));
+  }
+
+  function updateMetrics() {
+    var now = Date.now();
+    if (document.visibilityState === "visible") {
+      if (lastVisibleTs > 0) engagedMs += Math.min(now - lastVisibleTs, 30000);
+      lastVisibleTs = now;
+    } else {
+      if (lastVisibleTs > 0) engagedMs += Math.min(now - lastVisibleTs, 30000);
+      lastVisibleTs = 0;
+    }
+    var sc = calcScrollPct();
+    if (sc > maxScroll) maxScroll = sc;
+  }
+
+  function buildPayload(evtName) {
+    updateMetrics();
+    var ownerTag = "";
+    var agentTag = "";
+    try {
+      ownerTag = localStorage.getItem(OWNER_KEY) || "";
+      agentTag = sessionStorage.getItem(AGENT_KEY) || "";
+    } catch (e) {}
+    var sp = new URLSearchParams(window.location.search || "");
+    var tz = "";
+    try {
+      tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    } catch (e) {}
+    return JSON.stringify({
+      vid: vid,
+      event: evtName || "ping",
+      path: window.location.pathname || "/",
+      ref: document.referrer || "",
+      utm_source: sp.get("utm_source") || "",
+      owner_tag: ownerTag,
+      agent_tag: agentTag,
+      webdriver: Boolean(navigator.webdriver),
+      sw: window.screen ? window.screen.width || 0 : 0,
+      tz: tz,
+      lang: navigator.language || "",
+      sec: Math.round(engagedMs / 1000),
+      scroll: maxScroll
+    });
+  }
+
+  function sendEvent(evtName) {
+    if (!endpointUrl) return;
+    var body = buildPayload(evtName);
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
+        if (navigator.sendBeacon(endpointUrl, blob)) return;
+      }
+    } catch (e) {}
+    try {
+      fetch(endpointUrl, {
+        method: "POST",
+        body: body,
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        keepalive: true,
+        mode: "cors"
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function resolveEndpoint(cb) {
+    try {
+      var cached = sessionStorage.getItem(EP_CACHE_KEY);
+      if (cached) {
+        var obj = JSON.parse(cached);
+        if (obj && obj.ep && Date.now() - obj.ts < 600000) {
+          endpointUrl = obj.ep;
+          cb();
+          return;
+        }
+      }
+    } catch (e) {}
+    fetch("/dp_telemetry.json?t=" + Math.floor(Date.now() / 120000), {
+      cache: "no-store"
+    })
+      .then(function (r) {
+        return r.json();
+      })
+      .then(function (d) {
+        if (d && d.endpoint) {
+          endpointUrl = d.endpoint;
+          try {
+            sessionStorage.setItem(
+              EP_CACHE_KEY,
+              JSON.stringify({ ep: endpointUrl, ts: Date.now() })
+            );
+          } catch (e) {}
+          cb();
+        }
+      })
+      .catch(function () {});
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      var sc = calcScrollPct();
+      if (sc > maxScroll) maxScroll = sc;
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("visibilitychange", function () {
+    updateMetrics();
+    if (document.visibilityState === "hidden") sendEvent("hide");
+  });
+
+  window.addEventListener("pagehide", function () {
+    sendEvent("pagehide");
+  });
+
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a.pin-btn") : null;
+    if (a) sendEvent("pin_click");
+  });
+
+  resolveEndpoint(function () {
+    maxScroll = calcScrollPct();
+    sendEvent("pageview");
+    setInterval(function () {
+      if (document.visibilityState === "visible" && engagedMs < 3600000) {
+        sendEvent("heartbeat");
+      }
+    }, 15000);
+  });
+})();
