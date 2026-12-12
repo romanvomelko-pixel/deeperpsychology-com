@@ -18,7 +18,7 @@
       showOwnerToast("Метка владельца снята на этом устройстве.");
     }
     if (sp.get("dp_agent")) {
-      sessionStorage.setItem(AGENT_KEY, sp.get("dp_agent"));
+      localStorage.setItem(AGENT_KEY, sp.get("dp_agent"));
     }
   } catch (e) {}
 
@@ -82,7 +82,7 @@
     var agentTag = "";
     try {
       ownerTag = localStorage.getItem(OWNER_KEY) || "";
-      agentTag = sessionStorage.getItem(AGENT_KEY) || "";
+      agentTag = localStorage.getItem(AGENT_KEY) || sessionStorage.getItem(AGENT_KEY) || "";
     } catch (e) {}
     var sp = new URLSearchParams(window.location.search || "");
     var tz = "";
