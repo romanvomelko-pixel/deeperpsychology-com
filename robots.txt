@@ -1,12 +1,67 @@
-User-agent: *
+# Deeper Psychology (https://deeperpsychology.com) — Editorial & AI Indexing Policy
+# All legitimate search engines, social preview crawlers, and AI answer engines are 100% welcome.
+# Machine-readable site index for LLMs: https://deeperpsychology.com/llms.txt
+
+# 1. Search Engines (Google, Bing, Apple, DuckDuckGo)
+User-agent: Googlebot
 Allow: /
 
-User-agent: Googlebot
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-News
+Allow: /
+
+User-agent: Google-InspectionTool
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
+User-agent: bingbot
+Allow: /
+
+User-agent: msnbot
+Allow: /
+
+User-agent: AdIdxBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# 2. Social & Visual Discovery Platforms (Pinterest, Meta / Threads / Instagram / Facebook)
+User-agent: Pinterestbot
+Allow: /
+
+User-agent: Pinterest
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+# 3. AI Answer & GEO Engines (ChatGPT / OpenAI, Perplexity, Claude, Grok / xAI)
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -16,13 +71,66 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: ClaudeBot
-Allow: /
-
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Pinterestbot
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: GrokBot
+Allow: /
+
+User-agent: xAI-Bot
+Allow: /
+
+# 4. Block Offline Site Cloners & Bulk Rippers ONLY
+User-agent: HTTrack
+Disallow: /
+
+User-agent: WebCopier
+Disallow: /
+
+User-agent: Teleport
+Disallow: /
+
+User-agent: TeleportPro
+Disallow: /
+
+User-agent: WebZIP
+Disallow: /
+
+User-agent: SiteSnagger
+Disallow: /
+
+User-agent: Offline Explorer
+Disallow: /
+
+User-agent: WebStripper
+Disallow: /
+
+User-agent: WebReaper
+Disallow: /
+
+User-agent: BlackWidow
+Disallow: /
+
+User-agent: CopyRightCheck
+Disallow: /
+
+# 5. Default: Open to all other legitimate crawlers
+User-agent: *
 Allow: /
 
 Sitemap: https://deeperpsychology.com/sitemap.xml

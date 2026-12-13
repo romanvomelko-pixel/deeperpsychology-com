@@ -92,6 +92,8 @@
     return JSON.stringify({
       vid: vid,
       event: evtName || "ping",
+      host: window.location.hostname || "",
+      href: window.location.href || "",
       path: window.location.pathname || "/",
       ref: document.referrer || "",
       utm_source: sp.get("utm_source") || "",
