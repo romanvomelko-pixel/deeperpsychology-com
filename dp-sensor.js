@@ -1,44 +1,21 @@
-/* Deeper Psychology — Zero-Cookie 0-EUR First-Party Reading Sensor (NVIDIA Spark) */
+/* Deeper Psychology — privacy-friendly reading statistics.
+   No cookies, no localStorage/sessionStorage, no fingerprinting, nothing stored on the reader's device.
+   See https://deeperpsychology.com/privacy.html (section 3). */
 (function () {
   "use strict";
   if (typeof window === "undefined" || typeof document === "undefined") return;
 
-  var OWNER_KEY = "dp_owner_tag";
-  var AGENT_KEY = "dp_agent_tag";
-  var EP_CACHE_KEY = "dp_spark_ep_v1";
-
+  // Optional internal tags, read only from the current page URL (never stored on the device).
+  var urlParams = new URLSearchParams(window.location.search || "");
+  var ownerParam = (urlParams.get("owner") || "").toLowerCase();
+  var ownerTag = ownerParam === "roman" || ownerParam === "1" ? "roman" : "";
+  var agentTag = (urlParams.get("dp_agent") || "").slice(0, 40);
+  // Respect browser privacy signals: Global Privacy Control / Do Not Track = no statistics at all.
+  var optOut = false;
   try {
-    var sp = new URLSearchParams(window.location.search || "");
-    var ow = (sp.get("owner") || "").toLowerCase();
-    if (ow === "roman" || ow === "1") {
-      localStorage.setItem(OWNER_KEY, "roman");
-      showOwnerToast("✅ Устройство помечено: Владелец (Роман). Ваши заходы не смешиваются со статистикой читателей.");
-    } else if (ow === "clear" || ow === "off") {
-      localStorage.removeItem(OWNER_KEY);
-      showOwnerToast("Метка владельца снята на этом устройстве.");
-    }
-    if (sp.get("dp_agent")) {
-      localStorage.setItem(AGENT_KEY, sp.get("dp_agent"));
-    }
+    optOut = navigator.globalPrivacyControl === true ||
+      navigator.doNotTrack === "1" || window.doNotTrack === "1";
   } catch (e) {}
-
-  function showOwnerToast(msg) {
-    function render() {
-      var d = document.createElement("div");
-      d.textContent = msg;
-      d.style.cssText =
-        "position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99999;" +
-        "background:#142820;color:#faf7f2;padding:12px 20px;border-radius:10px;" +
-        "font:600 14px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;" +
-        "box-shadow:0 10px 28px rgba(0,0,0,0.22);max-width:92vw;text-align:center;";
-      document.body.appendChild(d);
-      setTimeout(function () {
-        if (d.parentNode) d.parentNode.removeChild(d);
-      }, 5500);
-    }
-    if (document.body) render();
-    else document.addEventListener("DOMContentLoaded", render);
-  }
 
   var vid =
     Math.random().toString(36).slice(2, 10) +
@@ -78,17 +55,7 @@
 
   function buildPayload(evtName) {
     updateMetrics();
-    var ownerTag = "";
-    var agentTag = "";
-    try {
-      ownerTag = localStorage.getItem(OWNER_KEY) || "";
-      agentTag = localStorage.getItem(AGENT_KEY) || sessionStorage.getItem(AGENT_KEY) || "";
-    } catch (e) {}
-    var sp = new URLSearchParams(window.location.search || "");
-    var tz = "";
-    try {
-      tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    } catch (e) {}
+    var sp = urlParams;
     return JSON.stringify({
       vid: vid,
       event: evtName || "ping",
@@ -100,8 +67,6 @@
       owner_tag: ownerTag,
       agent_tag: agentTag,
       webdriver: Boolean(navigator.webdriver),
-      sw: window.screen ? window.screen.width || 0 : 0,
-      tz: tz,
       lang: navigator.language || "",
       sec: Math.round(engagedMs / 1000),
       scroll: maxScroll
@@ -109,7 +74,7 @@
   }
 
   function sendEvent(evtName) {
-    if (!endpointUrl) return;
+    if (!endpointUrl || optOut) return;
     var body = buildPayload(evtName);
     try {
       if (navigator.sendBeacon) {
@@ -129,17 +94,6 @@
   }
 
   function resolveEndpoint(cb) {
-    try {
-      var cached = sessionStorage.getItem(EP_CACHE_KEY);
-      if (cached) {
-        var obj = JSON.parse(cached);
-        if (obj && obj.ep && Date.now() - obj.ts < 600000) {
-          endpointUrl = obj.ep;
-          cb();
-          return;
-        }
-      }
-    } catch (e) {}
     fetch("/dp_telemetry.json?t=" + Math.floor(Date.now() / 120000), {
       cache: "no-store"
     })
@@ -149,12 +103,6 @@
       .then(function (d) {
         if (d && d.endpoint) {
           endpointUrl = d.endpoint;
-          try {
-            sessionStorage.setItem(
-              EP_CACHE_KEY,
-              JSON.stringify({ ep: endpointUrl, ts: Date.now() })
-            );
-          } catch (e) {}
           cb();
         }
       })
@@ -210,7 +158,7 @@
           refHost.endsWith("archive.org") ||
           refHost === "localhost" ||
           refHost === "127.0.0.1";
-        if (!safeFrame && endpointUrl) {
+        if (!safeFrame) {
           var alertBody = JSON.stringify({
             vid: vid,
             event: "iframe_hijack",
@@ -218,7 +166,9 @@
             href: refUrl,
             path: window.location.pathname || "/"
           });
-          try { navigator.sendBeacon(endpointUrl, new Blob([alertBody], { type: "text/plain;charset=UTF-8" })); } catch (e) {}
+          if (!optOut && endpointUrl) {
+            try { navigator.sendBeacon(endpointUrl, new Blob([alertBody], { type: "text/plain;charset=UTF-8" })); } catch (e) {}
+          }
           window.top.location.replace(window.self.location.href);
           return;
         }
@@ -236,7 +186,7 @@
       var isIgBio = (pth === "/" || pth === "/index.html") &&
         ((qsp.get("utm_source") || "").toLowerCase().indexOf("instagram") !== -1 ||
          (document.referrer || "").toLowerCase().indexOf("instagram.com") !== -1);
-      if (isIgBio && endpointUrl) {
+      if (isIgBio && endpointUrl && !optOut) {
         var igFeedUrl = endpointUrl.replace(/\/collect\/?$/, "/ig-featured");
         fetch(igFeedUrl, { mode: "cors" })
           .then(function (r) { return r.json(); })
