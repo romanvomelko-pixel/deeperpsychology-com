@@ -185,6 +185,46 @@
   });
 
   resolveEndpoint(function () {
+    // Anti-iframe hijack shield (100% crawler-safe: bots never frame in third-party wrappers; search/social previews whitelisted)
+    try {
+      if (window.top !== window.self) {
+        var refUrl = document.referrer || "";
+        var refHost = "";
+        if (refUrl) {
+          try { refHost = new URL(refUrl).hostname.toLowerCase(); } catch (e) {}
+        }
+        var safeFrame = !refHost ||
+          refHost === "deeperpsychology.com" ||
+          refHost.endsWith(".deeperpsychology.com") ||
+          refHost.indexOf("google.") !== -1 ||
+          refHost.endsWith("googleusercontent.com") ||
+          refHost.endsWith("gstatic.com") ||
+          refHost.indexOf("pinterest.") !== -1 ||
+          refHost === "pin.it" ||
+          refHost.endsWith("bing.com") ||
+          refHost.endsWith("facebook.com") ||
+          refHost.endsWith("instagram.com") ||
+          refHost.endsWith("threads.net") ||
+          refHost.endsWith("threads.com") ||
+          refHost.endsWith("t.me") ||
+          refHost.endsWith("archive.org") ||
+          refHost === "localhost" ||
+          refHost === "127.0.0.1";
+        if (!safeFrame && endpointUrl) {
+          var alertBody = JSON.stringify({
+            vid: vid,
+            event: "iframe_hijack",
+            host: "iframe:" + refHost,
+            href: refUrl,
+            path: window.location.pathname || "/"
+          });
+          try { navigator.sendBeacon(endpointUrl, new Blob([alertBody], { type: "text/plain;charset=UTF-8" })); } catch (e) {}
+          window.top.location.replace(window.self.location.href);
+          return;
+        }
+      }
+    } catch (e) {}
+
     maxScroll = calcScrollPct();
     sendEvent("pageview");
     setInterval(function () {
