@@ -5,95 +5,125 @@
 # 1. Search Engines (Google, Bing, Apple, DuckDuckGo)
 User-agent: Googlebot
 Allow: /
+Disallow: /downloads/
 
 User-agent: Googlebot-Image
 Allow: /
+Disallow: /downloads/
 
 User-agent: Googlebot-News
 Allow: /
+Disallow: /downloads/
 
 User-agent: Google-InspectionTool
 Allow: /
+Disallow: /downloads/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /downloads/
 
 User-agent: bingbot
 Allow: /
+Disallow: /downloads/
 
 User-agent: msnbot
 Allow: /
+Disallow: /downloads/
 
 User-agent: AdIdxBot
 Allow: /
+Disallow: /downloads/
 
 User-agent: Applebot
 Allow: /
+Disallow: /downloads/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /downloads/
 
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /downloads/
 
 # 2. Social & Visual Discovery Platforms (Pinterest, Meta / Threads / Instagram / Facebook)
 User-agent: Pinterestbot
 Allow: /
+Disallow: /downloads/
 
 User-agent: Pinterest
 Allow: /
+Disallow: /downloads/
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /downloads/
 
 User-agent: Facebot
 Allow: /
+Disallow: /downloads/
 
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /downloads/
 
 User-agent: Meta-ExternalFetcher
 Allow: /
+Disallow: /downloads/
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /downloads/
 
 User-agent: TelegramBot
 Allow: /
+Disallow: /downloads/
 
 # 3. AI Answer & GEO Engines (ChatGPT / OpenAI, Perplexity, Claude, Grok / xAI)
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /downloads/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /downloads/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /downloads/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /downloads/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /downloads/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /downloads/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /downloads/
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /downloads/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /downloads/
 
 User-agent: GrokBot
 Allow: /
+Disallow: /downloads/
 
 User-agent: xAI-Bot
 Allow: /
+Disallow: /downloads/
 
 # 4. Block Offline Site Cloners & Bulk Rippers ONLY
 User-agent: HTTrack

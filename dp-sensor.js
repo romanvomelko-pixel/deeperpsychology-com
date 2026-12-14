@@ -298,7 +298,7 @@
         if (msgBox) {
           msgBox.style.color = "#7c2d12";
           msgBox.innerHTML =
-            'Instant download unlocked: <a href="/downloads/Deeper-Psychology-Root-Cause-Reset-Guide.pdf" download style="font-weight:700;color:#7c2d12;"><strong>Download The Root-Cause Reset Guide (PDF) &rarr;</strong></a>';
+            'We could not save your email right now, so you will not receive updates yet. Your workbook is still free: <a href="/downloads/Deeper-Psychology-Root-Cause-Reset-Guide.pdf" download style="font-weight:700;color:#7c2d12;"><strong>Download The Root-Cause Reset Guide (PDF) &rarr;</strong></a> You can try subscribing again later.';
         }
       });
     return false;
