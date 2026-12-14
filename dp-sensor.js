@@ -284,6 +284,15 @@
     p.then(submitTo)
       .then(function (res) {
         var dl = (res && res.download_url) || "/downloads/Deeper-Psychology-Root-Cause-Reset-Guide.pdf";
+        if (msgBox && res && (res.pending || res.already_active)) {
+          msgBox.style.color = "#166534";
+          msgBox.innerHTML = res.pending
+            ? '<strong>Almost done. Please check your inbox.</strong> We sent a confirmation email from hello@deeperpsychology.com. Click the button inside to confirm and open your free PDF workbook. If you do not see it in a few minutes, check the Promotions or Spam folder.'
+            : '<strong>You are already subscribed.</strong> Your workbook: <a href="' + dl + '" download style="font-weight:700;color:#7c2d12;">Download The Root-Cause Reset Guide (PDF) &rarr;</a>';
+          formEl.reset();
+          if (btn) btn.disabled = false;
+          return;
+        }
         if (msgBox) {
           msgBox.style.color = "#166534";
           msgBox.innerHTML =
