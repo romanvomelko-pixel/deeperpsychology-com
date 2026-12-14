@@ -129,8 +129,9 @@ Disallow: /
 User-agent: CopyRightCheck
 Disallow: /
 
-# 5. Default: Open to all other legitimate crawlers
+# 5. Default: Open to all other legitimate crawlers (subscriber PDF downloads gated)
 User-agent: *
+Disallow: /downloads/
 Allow: /
 
 Sitemap: https://deeperpsychology.com/sitemap.xml

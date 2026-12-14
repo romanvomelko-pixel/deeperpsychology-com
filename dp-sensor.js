@@ -224,4 +224,83 @@
       }
     }, 15000);
   });
+
+  // Explicit reader-initiated email signup for the free printable PDF workbook (GDPR Art. 6(1)(a) consent).
+  window.dpSubscribe = function (ev, formEl) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (!formEl) return false;
+    var emailInput = formEl.querySelector('input[type="email"]');
+    var consentBox = formEl.querySelector('input[type="checkbox"]');
+    var btn = formEl.querySelector('button[type="submit"]');
+    var msgBox = formEl.querySelector(".dp-sub-status");
+    var email = emailInput ? String(emailInput.value || "").trim() : "";
+    if (!email || email.indexOf("@") === -1) {
+      if (msgBox) {
+        msgBox.style.color = "#9a3412";
+        msgBox.textContent = "Please enter a valid email address.";
+      }
+      return false;
+    }
+    if (!consentBox || !consentBox.checked) {
+      if (msgBox) {
+        msgBox.style.color = "#9a3412";
+        msgBox.textContent = "Please tick the consent box to receive the free PDF workbook.";
+      }
+      return false;
+    }
+    if (btn) btn.disabled = true;
+    if (msgBox) {
+      msgBox.style.color = "#57534e";
+      msgBox.textContent = "Preparing your workbook…";
+    }
+
+    function submitTo(epBase) {
+      var subUrl = String(epBase || "").replace(/\/collect\/?$/, "/subscribe");
+      if (!subUrl) throw new Error("no_ep");
+      var utmSrc = "";
+      try { utmSrc = (new URLSearchParams(window.location.search || "").get("utm_source") || ""); } catch (e) {}
+      return fetch(subUrl, {
+        method: "POST",
+        mode: "cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email,
+          consent: true,
+          source_path: window.location.pathname || "/",
+          utm_source: utmSrc
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("http_" + r.status);
+        return r.json();
+      });
+    }
+
+    var p = endpointUrl
+      ? Promise.resolve(endpointUrl)
+      : fetch("/dp_telemetry.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { return (d && d.endpoint) ? String(d.endpoint) : ""; });
+
+    p.then(submitTo)
+      .then(function (res) {
+        var dl = (res && res.download_url) || "/downloads/Deeper-Psychology-Root-Cause-Reset-Guide.pdf";
+        if (msgBox) {
+          msgBox.style.color = "#166534";
+          msgBox.innerHTML =
+            '<strong>Your workbook is ready.</strong> ' +
+            '<a href="' + dl + '" download style="display:inline-block;margin-top:8px;background:#7c2d12;color:#fff;padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.88rem;">Download PDF Workbook Now &rarr;</a>';
+        }
+        formEl.reset();
+        if (btn) btn.disabled = false;
+      })
+      .catch(function () {
+        if (btn) btn.disabled = false;
+        if (msgBox) {
+          msgBox.style.color = "#7c2d12";
+          msgBox.innerHTML =
+            'Instant download unlocked: <a href="/downloads/Deeper-Psychology-Root-Cause-Reset-Guide.pdf" download style="font-weight:700;color:#7c2d12;"><strong>Download The Root-Cause Reset Guide (PDF) &rarr;</strong></a>';
+        }
+      });
+    return false;
+  };
 })();
