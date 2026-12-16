@@ -6,12 +6,23 @@
     <atom:link href="https://deeperpsychology.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>In-depth root-cause essays by Roman Omelko on marriage resentment, boundaries, good-girl conditioning, feminine vitality, and emotional recovery.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 08:55:18 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 16:47:57 +0000</lastBuildDate>
     <image>
       <url>https://deeperpsychology.com/images/brand-avatar.png</url>
       <title>Deeper Psychology — Root-Cause Psychology Journal for Women</title>
       <link>https://deeperpsychology.com/</link>
     </image>
+    <item>
+      <title>No Affection in Marriage: When the Only Time You Are Touched Is When Someone Needs Something</title>
+      <link>https://deeperpsychology.com/articles/no-affection-in-marriage-when-everyday-warmth-disappears/</link>
+      <guid isPermaLink="true">https://deeperpsychology.com/articles/no-affection-in-marriage-when-everyday-warmth-disappears/</guid>
+      <pubDate>Wed, 16 Dec 2026 15:02:00 +0000</pubDate>
+      <category>Marriage, Intimacy &amp; Resentment</category>
+      <dc:creator>Roman Omelko</dc:creator>
+      <description>Living with no affection in marriage does not usually mean love vanished overnight; structurally, it means both partners dropped out of open-hearted presence into lower survival logistics. When casual, non-transactional warmth — a hand on the waist, an unhurried glance, a lingering hug — disappears over hundreds of ordinary evenings, a wife’s chest forms protective armor against quiet rejection. Real closeness returns only when chronic scorekeeping and maternal over-functioning stop, allowing two distinct adults to meet from genuine inner sufficiency.</description>
+      <enclosure url="https://deeperpsychology.com/images/no-affection-in-marriage-when-everyday-warmth-disappears-hero.jpg" length="675364" type="image/jpeg" />
+      <media:content url="https://deeperpsychology.com/images/no-affection-in-marriage-when-everyday-warmth-disappears-hero.jpg" medium="image" type="image/jpeg" width="1200" height="1800" />
+    </item>
     <item>
       <title>“De-Centering” Your Husband Without Destroying Your Marriage: Why Stepping Out of Emotional Orbit Restores Respect and Polarity</title>
       <link>https://deeperpsychology.com/articles/de-centering-your-husband-without-destroying-your-marriage/</link>
@@ -660,17 +671,6 @@
       <description>Exhausted by default parent resentment in marriage? Discover Roman Omelko’s root-cause structural method for transferring full parenting pipelines without nagging or scorekeeping at DeeperPsychology.com.</description>
       <enclosure url="https://deeperpsychology.com/images/default-parent-resentment-in-marriage-hero.jpg" length="525228" type="image/jpeg" />
       <media:content url="https://deeperpsychology.com/images/default-parent-resentment-in-marriage-hero.jpg" medium="image" type="image/jpeg" width="1200" height="1800" />
-    </item>
-    <item>
-      <title>When Your Husband Feels Like Your Oldest Child: Why Maternal Over-Stabilizing Erodes Masculine Responsibility</title>
-      <link>https://deeperpsychology.com/articles/when-your-husband-acts-like-another-child/</link>
-      <guid isPermaLink="true">https://deeperpsychology.com/articles/when-your-husband-acts-like-another-child/</guid>
-      <pubDate>Sat, 12 Dec 2026 14:02:00 +0000</pubDate>
-      <category>Marriage, Intimacy &amp; Resentment</category>
-      <dc:creator>Roman Omelko</dc:creator>
-      <description>Discover the deep relational mechanics behind feeling like your husband’s mother, why quiet pity kills bedroom polarity, and how 100 calm daily choices restore adult partnership.</description>
-      <enclosure url="https://deeperpsychology.com/images/when-your-husband-acts-like-another-child-hero.jpg" length="582569" type="image/jpeg" />
-      <media:content url="https://deeperpsychology.com/images/when-your-husband-acts-like-another-child-hero.jpg" medium="image" type="image/jpeg" width="1200" height="1800" />
     </item>
   </channel>
 </rss>
