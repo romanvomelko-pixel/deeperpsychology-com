@@ -283,12 +283,12 @@
 
     p.then(submitTo)
       .then(function (res) {
-        var dl = (res && res.download_url) || "/downloads/Deeper-Psychology-Root-Cause-Reset-Guide.pdf";
+        var dl = (res && res.download_url) || "/downloads/Why-Your-Mind-Wont-Shut-Off-at-3AM-Book-and-Practicum.pdf";
         if (msgBox && res && (res.pending || res.already_active)) {
           msgBox.style.color = "#166534";
           msgBox.innerHTML = res.pending
-            ? '<strong>Almost done. Please check your inbox.</strong> We sent a confirmation email from hello@deeperpsychology.com. Click the button inside to confirm and open your free PDF workbook. If you do not see it in a few minutes, check the Promotions or Spam folder.'
-            : '<strong>You are already subscribed.</strong> Your workbook: <a href="' + dl + '" download style="font-weight:700;color:#7c2d12;">Download The Root-Cause Reset Guide (PDF) &rarr;</a>';
+            ? '<strong>Almost done. Please check your inbox.</strong> We sent a confirmation email from hello@deeperpsychology.com. Click the button inside to confirm and open your free 32-page PDF book &amp; practicum. If you do not see it in a few minutes, check the Promotions or Spam folder.'
+            : '<strong>You are already subscribed.</strong> Your book: <a href="' + dl + '" download style="font-weight:700;color:#7c2d12;">Download Why Your Mind Won’t Shut Off at 3 A.M. (32-Page PDF) &rarr;</a>';
           formEl.reset();
           if (btn) btn.disabled = false;
           return;
@@ -296,8 +296,8 @@
         if (msgBox) {
           msgBox.style.color = "#166534";
           msgBox.innerHTML =
-            '<strong>Your workbook is ready.</strong> ' +
-            '<a href="' + dl + '" download style="display:inline-block;margin-top:8px;background:#7c2d12;color:#fff;padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.88rem;">Download PDF Workbook Now &rarr;</a>';
+            '<strong>Your 32-page book &amp; practicum is ready.</strong> ' +
+            '<a href="' + dl + '" download style="display:inline-block;margin-top:8px;background:#7c2d12;color:#fff;padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.88rem;">Download 32-Page PDF Book Now &rarr;</a>';
         }
         formEl.reset();
         if (btn) btn.disabled = false;
@@ -307,7 +307,7 @@
         if (msgBox) {
           msgBox.style.color = "#7c2d12";
           msgBox.innerHTML =
-            'We could not save your email right now, so you will not receive updates yet. Your workbook is still free: <a href="/downloads/Deeper-Psychology-Root-Cause-Reset-Guide.pdf" download style="font-weight:700;color:#7c2d12;"><strong>Download The Root-Cause Reset Guide (PDF) &rarr;</strong></a> You can try subscribing again later.';
+            'We could not save your email right now, so you will not receive updates yet. Your book is still free: <a href="/downloads/Why-Your-Mind-Wont-Shut-Off-at-3AM-Book-and-Practicum.pdf" download style="font-weight:700;color:#7c2d12;"><strong>Download Why Your Mind Won’t Shut Off at 3 A.M. (32-Page PDF) &rarr;</strong></a> You can try subscribing again later.';
         }
       });
     return false;
