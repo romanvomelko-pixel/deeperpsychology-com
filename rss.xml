@@ -6,12 +6,23 @@
     <atom:link href="https://deeperpsychology.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>In-depth root-cause essays by Roman Omelko on marriage resentment, boundaries, good-girl conditioning, feminine vitality, and emotional recovery.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 16 Dec 2026 16:47:57 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 12:32:18 +0000</lastBuildDate>
     <image>
       <url>https://deeperpsychology.com/images/brand-avatar.png</url>
       <title>Deeper Psychology — Root-Cause Psychology Journal for Women</title>
       <link>https://deeperpsychology.com/</link>
     </image>
+    <item>
+      <title>How to Stop Arguing in Marriage: Why the Same 9 PM Fight Over Dishes Is Never About the Dishes</title>
+      <link>https://deeperpsychology.com/articles/how-to-stop-arguing-in-marriage-having-the-same-fight/</link>
+      <guid isPermaLink="true">https://deeperpsychology.com/articles/how-to-stop-arguing-in-marriage-having-the-same-fight/</guid>
+      <pubDate>Thu, 17 Dec 2026 12:32:18 +0000</pubDate>
+      <category>Marriage, Intimacy &amp; Resentment</category>
+      <dc:creator>Roman Omelko</dc:creator>
+      <description>Learning how to stop arguing in marriage does not come from memorizing smoother communication rules while your chest is still braced for battle. Couples have the same fight every week because days of unspoken good-girl endurance and gut-level survival logistics collapse healthy polarity into two competing courtroom generals. The cycle breaks only when one adult unhitches her internal hook, drops both accusatory superiority and inherited guilt, states one clean truth from an open heart, and consolidates a steady personal rhythm across 100 calm daily choices.</description>
+      <enclosure url="https://deeperpsychology.com/images/how-to-stop-arguing-in-marriage-having-the-same-fight-hero.jpg" length="670830" type="image/jpeg" />
+      <media:content url="https://deeperpsychology.com/images/how-to-stop-arguing-in-marriage-having-the-same-fight-hero.jpg" medium="image" type="image/jpeg" width="1200" height="1800" />
+    </item>
     <item>
       <title>No Affection in Marriage: When the Only Time You Are Touched Is When Someone Needs Something</title>
       <link>https://deeperpsychology.com/articles/no-affection-in-marriage-when-everyday-warmth-disappears/</link>
@@ -660,17 +671,6 @@
       <description>Uncover the deeper relational psychology behind marriage money arguments, why spreadsheets never calm gut-level scarcity fear, and how heart-center stewardship rebuilds polarity.</description>
       <enclosure url="https://deeperpsychology.com/images/money-fights-in-marriage-power-and-safety-hero.jpg" length="429388" type="image/jpeg" />
       <media:content url="https://deeperpsychology.com/images/money-fights-in-marriage-power-and-safety-hero.jpg" medium="image" type="image/jpeg" width="1200" height="1800" />
-    </item>
-    <item>
-      <title>Default Parent Resentment in Marriage: Why Keeping Score Never Shifts the Load</title>
-      <link>https://deeperpsychology.com/articles/default-parent-resentment-in-marriage/</link>
-      <guid isPermaLink="true">https://deeperpsychology.com/articles/default-parent-resentment-in-marriage/</guid>
-      <pubDate>Sat, 12 Dec 2026 14:03:00 +0000</pubDate>
-      <category>Marriage, Intimacy &amp; Resentment</category>
-      <dc:creator>Roman Omelko</dc:creator>
-      <description>Exhausted by default parent resentment in marriage? Discover Roman Omelko’s root-cause structural method for transferring full parenting pipelines without nagging or scorekeeping at DeeperPsychology.com.</description>
-      <enclosure url="https://deeperpsychology.com/images/default-parent-resentment-in-marriage-hero.jpg" length="525228" type="image/jpeg" />
-      <media:content url="https://deeperpsychology.com/images/default-parent-resentment-in-marriage-hero.jpg" medium="image" type="image/jpeg" width="1200" height="1800" />
     </item>
   </channel>
 </rss>
