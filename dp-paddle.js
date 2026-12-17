@@ -1,9 +1,9 @@
 /* Deeper Psychology — Paddle Billing v2 Merchant-of-Record Bridge
- * Default active provider: "stripe" (while Paddle completes account payout review).
- * Automatically handles ?_ptxn=... Default Payment Link transactions & ?pay=paddle mode.
+ * Default active provider: "paddle" (Merchant of Record — US Sales Tax / EU VAT handled automatically).
+ * Supports ?_ptxn=... Default Payment Link transactions & ?pay=stripe fallback override.
  */
 (function () {
-  window.DP_CHECKOUT_PROVIDER = "stripe";
+  window.DP_CHECKOUT_PROVIDER = "paddle";
   var CLIENT_TOKEN = "live_5018794a5912d6503b029a20e5e";
   var PADDLE_PRICES = {
   "vol2_marriage_17": "pri_01ma2ks60k8t5bthaqvn8qbp6c",
@@ -43,6 +43,7 @@
 
   window.dpOpenPaddleCheckout = function (sku) {
     var qs = new URLSearchParams(window.location.search || "");
+    if (qs.get("pay") === "stripe") return false;
     var usePaddle = (window.DP_CHECKOUT_PROVIDER === "paddle") || (qs.get("pay") === "paddle");
     if (!usePaddle || !PADDLE_PRICES[sku]) return false;
     ensurePaddle(function () {
