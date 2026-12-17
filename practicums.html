@@ -370,6 +370,9 @@
     }
 
     function openCheckout(sku, title, price) {
+      if (window.dpOpenPaddleCheckout && window.dpOpenPaddleCheckout(sku)) {
+        return;
+      }
       if (DP_DIRECT_CHECKOUT_URLS[sku]) {
         window.location.href = DP_DIRECT_CHECKOUT_URLS[sku];
         return;
@@ -454,6 +457,7 @@
       return false;
     }
   </script>
+  <script defer src="/dp-paddle.js"></script>
   <script defer src="/dp-sensor.js"></script>
 </body>
 </html>
