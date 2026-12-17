@@ -540,8 +540,22 @@
     var activeTopic = (urlQs.get("topic") || urlQs.get("slug") || "").trim();
     var quizResultLabel = (urlQs.get("qres") || "").trim().slice(0, 180);
     var quizStarterPrompt = (urlQs.get("qprompt") || "").trim().slice(0, 520);
-    var activePassCode = (urlQs.get("pass") || "").trim().toUpperCase();
+    var PASS_STORAGE_KEY = "dp_coach_pass";
+    var CONSENT_STORAGE_KEY = "dp_coach_consent_v1";
+    function readStoredPass() {
+      try { return (window.localStorage.getItem(PASS_STORAGE_KEY) || "").trim().toUpperCase(); } catch (e) { return ""; }
+    }
+    function writeStoredPass(code) {
+      try {
+        if (code) window.localStorage.setItem(PASS_STORAGE_KEY, code);
+        else window.localStorage.removeItem(PASS_STORAGE_KEY);
+      } catch (e) {}
+    }
+    var urlPassParam = (urlQs.get("pass") || "").trim().toUpperCase();
+    var activePassCode = urlPassParam || readStoredPass();
     var activePassObj = null;
+    var activeCallId = "";
+    var hbFailStreak = 0;
     var sessionConsented = false;
     var isSending = false;
     var textHistory = [];
@@ -600,6 +614,7 @@
         return false;
       }
       sessionConsented = true;
+      try { window.localStorage.setItem(CONSENT_STORAGE_KEY, "1"); } catch (e) {}
       showErr("");
       document.getElementById("consent-wrap").style.display = "none";
       return true;
@@ -642,10 +657,17 @@
         .then(function(r){ return r.json(); })
         .then(function(d){
           if (!d || !d.ok) {
+            if (!showFeedback && !urlPassParam) {
+              activePassCode = "";
+              writeStoredPass("");
+            }
             if (showFeedback && msgEl) { msgEl.style.color = "#991b1b"; msgEl.textContent = "Pass Code not found. Please check your receipt email."; }
             return;
           }
           activePassCode = d.pass_code;
+          writeStoredPass(d.pass_code);
+          var cbox = document.getElementById("consent-cb");
+          if (cbox) cbox.checked = true;
           renderPaidStudioState(d);
           try {
             var u = new URL(window.location.href);
@@ -750,7 +772,8 @@
 
     function signOutPass() {
       if (isCalling || isConnecting) endVoiceCall("Session locked.");
-      activePassCode = ""; activePassObj = null; textHistory = []; voiceTurnLog = [];
+      writeStoredPass("");
+      activePassCode = ""; activePassObj = null; activeCallId = ""; textHistory = []; voiceTurnLog = [];
       try {
         var u = new URL(window.location.href);
         u.searchParams.delete("pass");
@@ -969,18 +992,43 @@
       if (sharedAudioCtx) nextPlayTime = sharedAudioCtx.currentTime;
     }
 
-    function flushVoiceHeartbeat(secToBill) {
-      if (!activePassCode || secToBill <= 0) return;
+    function flushVoiceHeartbeat(secToBill, opts) {
+      opts = opts || {};
+      if (!activePassCode) return;
+      if (!opts.endCall && !opts.aborted && !opts.initial && secToBill <= 0) return;
+      var cid = opts.callId || activeCallId || "";
       fetch(coachApiBase + "/voice-heartbeat", {
-        method: "POST", mode: "cors", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pass_code: activePassCode, delta_sec: secToBill })
-      }).then(function(r){ return r.json(); }).then(function(d){
+        method: "POST",
+        mode: "cors",
+        keepalive: !!(opts.endCall || opts.aborted || opts.keepalive),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pass_code: activePassCode,
+          call_id: cid,
+          delta_sec: Math.max(0, Math.floor(secToBill || 0)),
+          end_call: !!opts.endCall,
+          aborted: !!opts.aborted
+        })
+      }).then(function(r){
+        if (!r.ok) throw new Error("hb_" + r.status);
+        return r.json();
+      }).then(function(d){
+        hbFailStreak = 0;
         if (d && d.ok && typeof d.voice_seconds_remaining === "number") {
           voiceRemainingSec = d.voice_seconds_remaining;
           document.getElementById("ps-voice-timer").textContent = "⏱ " + fmtClock(voiceRemainingSec) + " Voice Left";
-          if (d.exhausted) endVoiceCall("Included voice minutes completed. Your summary is saved if Story Mode is active.");
+          if (d.exhausted && (isCalling || isConnecting)) {
+            endVoiceCall("Included voice minutes completed. Your summary is saved if Story Mode is active.");
+          }
         }
-      }).catch(function(){});
+      }).catch(function(){
+        if (isCalling && !userEndedCall && !opts.endCall && !opts.aborted) {
+          hbFailStreak++;
+          if (hbFailStreak >= 2) {
+            endVoiceCall("Voice timer connection interrupted — please check your connection or ad-blocker and tap to resume.");
+          }
+        }
+      });
     }
 
     function toggleVoiceCall() {
@@ -1028,6 +1076,8 @@
         if (!resp.ok || !sData.ok) {
           throw new Error(sData.message || sData.error || "Could not start voice session.");
         }
+        activeCallId = sData.call_id || "";
+        hbFailStreak = 0;
         voiceRemainingSec = sData.voice_seconds_remaining || voiceRemainingSec;
         var voiceChoice = document.getElementById("voice-select").value || "Ara";
 
@@ -1063,6 +1113,7 @@
           micSource.connect(scriptNode); scriptNode.connect(silentGain);
 
           unbilledSec = 0;
+          flushVoiceHeartbeat(0, { initial: true, callId: activeCallId });
           if (localTickTimer) clearInterval(localTickTimer);
           localTickTimer = setInterval(function() {
             if (!isCalling || userEndedCall) return;
@@ -1127,6 +1178,11 @@
           if (!userEndedCall) endVoiceCall("Voice line closed — tap the green handset anytime to resume.");
         };
       } catch (err) {
+        if (activeCallId && !isCalling) {
+          var abCid = activeCallId;
+          activeCallId = "";
+          flushVoiceHeartbeat(0, { aborted: true, callId: abCid, keepalive: true });
+        }
         endVoiceCall("⚠️ " + (err.message || "Microphone or connection unavailable."));
       }
     }
@@ -1134,9 +1190,17 @@
     function refreshVoiceRag(utterance, socket) {
       fetch(coachApiBase + "/voice-rag", {
         method: "POST", mode: "cors", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pass_code: activePassCode, topic: activeTopic, utterance: utterance, turn_log: voiceTurnLog.slice(-10) })
+        body: JSON.stringify({ pass_code: activePassCode, call_id: activeCallId, topic: activeTopic, utterance: utterance, turn_log: voiceTurnLog.slice(-10) })
       }).then(function(r){ return r.json(); }).then(function(d){
         if (!d || !d.ok) return;
+        if (typeof d.voice_seconds_remaining === "number") {
+          voiceRemainingSec = d.voice_seconds_remaining;
+          document.getElementById("ps-voice-timer").textContent = "⏱ " + fmtClock(voiceRemainingSec) + " Voice Left";
+          if (d.exhausted && (isCalling || isConnecting)) {
+            endVoiceCall("Included voice minutes completed. Your summary is saved if Story Mode is active.");
+            return;
+          }
+        }
         if (d.is_crisis) {
           endVoiceCall("Safety support numbers displayed below.");
           appendThreadBubble("bot", d.direct_safety_reply || "");
@@ -1150,10 +1214,16 @@
 
     function endVoiceCall(reason) {
       var hadTurns = voiceTurnLog.length >= 2;
+      var wasActiveCall = isCalling || !!activeCallId;
+      var endingCallId = activeCallId;
+      activeCallId = "";
       userEndedCall = true; callGen++; isCalling = false; isConnecting = false;
       if (localTickTimer) { clearInterval(localTickTimer); localTickTimer = null; }
       if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
-      if (unbilledSec > 0) { var b = unbilledSec; unbilledSec = 0; flushVoiceHeartbeat(b); }
+      var b = unbilledSec; unbilledSec = 0;
+      if (wasActiveCall && activePassCode) {
+        flushVoiceHeartbeat(b, { endCall: true, callId: endingCallId, keepalive: true });
+      }
       stopAudioQueue();
       try { var v = document.getElementById("nosleep-vid"); if (v) v.pause(); } catch (e) {}
       if (wakeLockSentinel) { try { wakeLockSentinel.release(); } catch (e) {} wakeLockSentinel = null; }
@@ -1235,6 +1305,21 @@
             }
           }).catch(function(){});
       }
+      try {
+        if (window.localStorage.getItem(CONSENT_STORAGE_KEY) === "1") {
+          var cbi = document.getElementById("consent-cb");
+          if (cbi) cbi.checked = true;
+        }
+      } catch (e) {}
+      window.addEventListener("pagehide", function() {
+        if ((isCalling || isConnecting || activeCallId) && activePassCode) {
+          var cid = activeCallId;
+          var b = unbilledSec;
+          activeCallId = "";
+          unbilledSec = 0;
+          flushVoiceHeartbeat(b, { endCall: true, callId: cid, keepalive: true });
+        }
+      });
       if (activePassCode) {
         loadCoachPass(activePassCode, false);
       }
