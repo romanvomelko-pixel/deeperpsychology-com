@@ -538,6 +538,8 @@
     var coachApiBase = "https://t.deeperpsychology.com/coach";
     var urlQs = new URLSearchParams(window.location.search || "");
     var activeTopic = (urlQs.get("topic") || urlQs.get("slug") || "").trim();
+    var quizResultLabel = (urlQs.get("qres") || "").trim().slice(0, 180);
+    var quizStarterPrompt = (urlQs.get("qprompt") || "").trim().slice(0, 520);
     var activePassCode = (urlQs.get("pass") || "").trim().toUpperCase();
     var activePassObj = null;
     var sessionConsented = false;
@@ -1187,21 +1189,47 @@
       document.getElementById("voice-status-line").textContent = isMuted ? "🔇 Microphone muted" : "🟢 Listening — speak freely";
     }
 
-    /* ================= INITIALIZE TOPIC & PASS ================= */
+    /* ================= INITIALIZE TOPIC, QUIZ RESULT & PASS ================= */
     (function initStudio() {
+      if (quizResultLabel) {
+        var tbq = document.getElementById("topic-banner");
+        if (tbq) {
+          tbq.style.display = "block";
+          tbq.innerHTML = "<strong>Continuing from Your Quiz Result:</strong> " + escHtml(quizResultLabel);
+        }
+        var firstBotP = document.querySelector("#coach-thread .msg-row.bot .msg-bubble p");
+        if (firstBotP) {
+          firstBotP.innerHTML = "Welcome. Your assessment result is ready right here &mdash; <strong>&ldquo;" + escHtml(quizResultLabel) + "&rdquo;</strong>. Tap the highlighted starter just above to unpack it in one click, or describe in your own words how this pattern feels in your everyday life right now.";
+        }
+      }
+      if (quizStarterPrompt) {
+        STARTERS[0] = quizStarterPrompt;
+        var sg0 = document.getElementById("starter-grid");
+        if (sg0 && sg0.children[0]) {
+          sg0.children[0].style.borderColor = "#7c2d12";
+          sg0.children[0].style.background = "#fbf4ea";
+          sg0.children[0].innerHTML = '<span style="display:block;font-size:0.7rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#7c2d12;margin-bottom:3px;">Matched to Your Quiz Result &rarr;</span>&ldquo;' + escHtml(quizStarterPrompt) + '&rdquo;';
+        }
+      }
       if (activeTopic) {
         fetch(coachApiBase + "/opener?topic=" + encodeURIComponent(activeTopic), { mode: "cors" })
           .then(function(r){ return r.json(); })
           .then(function(d){
             if (d && d.article_title) {
-              var tb = document.getElementById("topic-banner");
-              tb.style.display = "block";
-              tb.innerHTML = "<strong>Continuing from Essay:</strong> " + escHtml(d.article_title);
+              if (!quizResultLabel) {
+                var tb = document.getElementById("topic-banner");
+                tb.style.display = "block";
+                tb.innerHTML = "<strong>Continuing from Essay:</strong> " + escHtml(d.article_title);
+              }
               if (d.article_prompts && d.article_prompts.length) {
                 var sg = document.getElementById("starter-grid");
+                var startSlot = quizStarterPrompt ? 1 : 0;
                 for (var i = 0; i < Math.min(2, d.article_prompts.length); i++) {
-                  STARTERS[i] = d.article_prompts[i];
-                  if (sg.children[i]) sg.children[i].innerHTML = "&ldquo;" + escHtml(d.article_prompts[i]) + "&rdquo;";
+                  var slot = startSlot + i;
+                  if (slot < STARTERS.length) {
+                    STARTERS[slot] = d.article_prompts[i];
+                    if (sg.children[slot]) sg.children[slot].innerHTML = "&ldquo;" + escHtml(d.article_prompts[i]) + "&rdquo;";
+                  }
                 }
               }
             }
