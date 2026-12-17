@@ -225,6 +225,8 @@
       var isBot = Boolean(navigator.webdriver) ||
         /bot|crawl|spider|slurp|googleother|bingpreview|pinterest|facebookexternalhit|gptbot|oai-searchbot|claudebot|perplexitybot/i.test(ua);
       if (!isBot && artPath.indexOf("/articles/") === 0 && !document.getElementById("dp-reader-next-step")) {
+        var slugSeg = artPath.replace(/^\/articles\//, "").replace(/\/.*$/, "").replace(/\.html$/, "");
+        var coachHref = "/coach.html" + (slugSeg ? ("?topic=" + encodeURIComponent(slugSeg) + "&utm_source=article_bridge") : "?utm_source=article_bridge");
         var guideBox = document.querySelector(".dp-guide-box");
         var relBlock = document.querySelector(".rel-block");
         var artRoot = document.querySelector("article");
@@ -235,13 +237,13 @@
           nextCard.style.cssText =
             "background:#F5EFE6;border:1.5px solid #DCCBB2;border-radius:14px;padding:22px 24px;margin:26px 0;";
           nextCard.innerHTML =
-            '<div style="font:800 0.73rem/1.4 -apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7C2D12;margin-bottom:6px;">NEXT STEP &middot; INTERACTIVE SELF-DISCOVERY &amp; GUIDED TOOLS</div>' +
-            '<h2 style="font-family:Georgia,\'Iowan Old Style\',\'Palatino Linotype\',Palatino,serif;font-size:1.38rem;line-height:1.25;margin:0 0 8px;color:#191817;">Want to pinpoint which root pattern is quietly driving this loop in your own life?</h2>' +
-            '<p style="margin:0 0 16px;font-size:0.95rem;line-height:1.6;color:#3d3732;">Take our free 90-second assessment to see your primary energy leak, explore our 14-day fillable tablet &amp; print practicums, or reflect privately with our AI companion.</p>' +
+            '<div style="font:800 0.73rem/1.4 -apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7C2D12;margin-bottom:6px;">NEXT STEP &middot; PRIVATE AI COACH, PATTERN QUIZ &amp; PRACTICUMS</div>' +
+            '<h2 style="font-family:Georgia,\'Iowan Old Style\',\'Palatino Linotype\',Palatino,serif;font-size:1.38rem;line-height:1.25;margin:0 0 8px;color:#191817;">Want to unpack how this exact pattern operates in your own life right now?</h2>' +
+            '<p style="margin:0 0 16px;font-size:0.95rem;line-height:1.6;color:#3d3732;">Start 3 free private root-cause reflections right in your browser (silent text or live 2-way voice), take our 90-second pattern quiz, or explore our 14-day fillable practicums.</p>' +
             '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">' +
-              '<a href="/quiz.html?utm_source=article_bridge" style="background:#7C2D12;color:#fff;border:1.5px solid #7C2D12;border-radius:999px;padding:10px 20px;font-size:0.9rem;font-weight:700;text-decoration:none;display:inline-block;">Take the Free 2-Min Pattern Quiz &rarr;</a>' +
-              '<a href="/practicums.html?utm_source=article_bridge" style="background:#FFFDF9;color:#191817;border:1.5px solid #D4C3A8;border-radius:999px;padding:10px 18px;font-size:0.9rem;font-weight:700;text-decoration:none;display:inline-block;">Guided Practicums &amp; 6 Free PDFs &rarr;</a>' +
-              '<a href="https://t.me/deeperpsychology_bot?start=article" target="_blank" rel="noopener" style="color:#7C2D12;font-size:0.89rem;font-weight:700;text-decoration:underline;padding:6px 4px;display:inline-block;">Private AI Reflection (@deeperpsychology_bot) &rarr;</a>' +
+              '<a href="' + coachHref + '" style="background:#7C2D12;color:#fff;border:1.5px solid #7C2D12;border-radius:999px;padding:10px 20px;font-size:0.9rem;font-weight:700;text-decoration:none;display:inline-block;">Reflect Privately with AI Coach (3 Free Turns) &rarr;</a>' +
+              '<a href="/quiz.html?utm_source=article_bridge" style="background:#FFFDF9;color:#191817;border:1.5px solid #D4C3A8;border-radius:999px;padding:10px 18px;font-size:0.9rem;font-weight:700;text-decoration:none;display:inline-block;">Free 2-Min Pattern Quiz &rarr;</a>' +
+              '<a href="/practicums.html?utm_source=article_bridge" style="color:#7C2D12;font-size:0.89rem;font-weight:700;text-decoration:underline;padding:6px 4px;display:inline-block;">14-Day Practicums &amp; 6 Free PDFs &rarr;</a>' +
             '</div>';
           if (guideBox && guideBox.parentNode) {
             guideBox.parentNode.insertBefore(nextCard, guideBox.nextSibling);

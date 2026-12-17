@@ -9,7 +9,9 @@
   "vol2_marriage_17": "pri_01ma2ks60k8t5bthaqvn8qbp6c",
   "vol3_family_17": "pri_01ma2ks6ge7q7jj2wc8vzqkc7b",
   "vol4_midlife_17": "pri_01ma2ks6yfqdkh67z0cry2eyhp",
-  "bundle_34": "pri_01ma2ks7c2nccnez78argg6c3h"
+  "bundle_34": "pri_01ma2ks7c2nccnez78argg6c3h",
+  "coach_60m_29": "pri_01ma2sjav19c3s9mp5d55b93kj",
+  "coach_monthly_39": "pri_01ma2sjbbk8c4c9dgghtrh5hr5"
 };
   var paddleReady = false;
   var loadingCallbacks = [];
