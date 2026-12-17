@@ -348,12 +348,12 @@
   </footer>
 
   <script>
-    // Ready slot for direct Paddle / Stripe / Payhip 1-click checkout URLs whenever merchant gateway is connected
+    // Live 1-click USD Stripe Checkout links (Apple Pay / Google Pay / Card -> instant Spark PDF fulfillment)
     var DP_DIRECT_CHECKOUT_URLS = {
-      vol2_marriage_17: "",
-      vol3_family_17: "",
-      vol4_midlife_17: "",
-      bundle_34: ""
+      vol2_marriage_17: "https://buy.stripe.com/6oU28s5Ec9fY0NnfiP3Je0c",
+      vol3_family_17: "https://buy.stripe.com/9B600k8QogIq7bL4Eb3Je0d",
+      vol4_midlife_17: "https://buy.stripe.com/4gM6oIgiQ0Js0NndaH3Je0e",
+      bundle_34: "https://buy.stripe.com/eVq4gA0jScsa9jT0nV3Je0f"
     };
 
     function togglePeek(imgId, coverSrc, insideSrc, btn) {
@@ -416,7 +416,13 @@
             method: "POST",
             mode: "cors",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: em, path: "/practicums.html", utm_source: "practicum_" + sku })
+            body: JSON.stringify({
+              email: em,
+              consent: true,
+              source_path: "/practicums.html",
+              path: "/practicums.html",
+              utm_source: "practicum_" + sku
+            })
           });
           if (sku !== "free_vol1") {
             fetch(baseEp + "/contact", {

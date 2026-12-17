@@ -232,6 +232,8 @@
         book_desc: "7 root-cause chapters, 4 marriage architecture maps, 16 word-for-word calm daylight scripts, fillable tablet/print reflection boxes, and a 14-day polarity tracker.",
         book_img: "/images/practicums/vol2-marriage-cover.webp",
         book_anchor: "/practicums.html#vol2",
+        buy_url: "https://buy.stripe.com/6oU28s5Ec9fY0NnfiP3Je0c",
+        buy_label: "Instant Download — $17",
         essays: [
           { t: "How to Stop Arguing in Marriage: Why the Same 9 PM Fight Is Never About Dishes", u: "/articles/how-to-stop-arguing-in-marriage-having-the-same-fight/" },
           { t: "No Affection in Marriage: When Everyday Warmth Quietly Disappears", u: "/articles/no-affection-in-marriage-when-everyday-warmth-disappears/" },
@@ -251,6 +253,8 @@
         book_desc: "7 root-cause chapters, the Velcro Hook Law map, 16 guilt-proof scripts for mothers, siblings, and partners, and 52 fillable tablet/print boxes.",
         book_img: "/images/practicums/vol3-family-cover.webp",
         book_anchor: "/practicums.html#vol3",
+        buy_url: "https://buy.stripe.com/9B600k8QogIq7bL4Eb3Je0d",
+        buy_label: "Instant Download — $17",
         essays: [
           { t: "Setting Boundaries Without Guilt: Retiring the Convenient Good-Girl Deal", u: "/articles/setting-boundaries-without-guilt-or-people-pleasing/" },
           { t: "Guilt After Going Low-Contact With Difficult Family", u: "/articles/guilt-after-going-low-contact-with-toxic-family/" },
@@ -270,6 +274,8 @@
         book_desc: "7 deep chapters, the 100 Quiet Repetitions Rebuilding Curve, 16 calm scripts for protecting your pace, and 58 fillable tablet/print reflection fields.",
         book_img: "/images/practicums/vol4-midlife-cover.webp",
         book_anchor: "/practicums.html#vol4",
+        buy_url: "https://buy.stripe.com/4gM6oIgiQ0Js0NndaH3Je0e",
+        buy_label: "Instant Download — $17",
         essays: [
           { t: "The Female Midlife Awakening: Shedding Inherited Roles in Your Late 30s and 40s", u: "/articles/female-midlife-awakening-shedding-inherited-roles-in-your-late-30s-and-40s/" },
           { t: "Living for Others Instead of Yourself: Returning to Your Own Life Line", u: "/articles/living-for-others-instead-of-yourself-returning-to-your-own-life-line/" },
@@ -289,6 +295,8 @@
         book_desc: "Begin tonight with our complimentary 32-page 3 A.M. Book & 7-Evening Practicum below, and explore the complete 4-volume interactive library.",
         book_img: "/images/practicums/vol1-3am-cover.webp",
         book_anchor: "/practicums.html#bundle",
+        buy_url: "https://buy.stripe.com/eVq4gA0jScsa9jT0nV3Je0f",
+        buy_label: "Unlock All 4 Volumes — $34",
         essays: [
           { t: "How to Stop Overthinking Relationships at Night", u: "/articles/how-to-stop-overthinking-relationships-at-night/" },
           { t: "How to Stop Absorbing Other People’s Emotions: Grounded Empathy vs. Merging", u: "/articles/how-to-stop-absorbing-other-peoples-emotions-grounded-empathy-vs-merging/" },
@@ -392,7 +400,10 @@
             '<h3 style="margin:0 0 6px;font-size:1.25rem;">' + pr.book_title + '</h3>' +
             '<p style="margin:0;font-size:0.92rem;color:#4a443e;">' + pr.book_desc + '</p>' +
             priceHtml +
-            '<div><a class="btn-primary" href="' + pr.book_anchor + '">Explore Matched Practicum &amp; Sample Pages &rarr;</a></div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">' +
+              '<a class="btn-primary" href="' + pr.buy_url + '">' + pr.buy_label + ' &rarr;</a>' +
+              '<a href="' + pr.book_anchor + '" style="font-size:0.9rem;font-weight:700;padding:10px 14px;border:1px solid #d7c9b3;border-radius:9px;text-decoration:none;background:#fff;">Preview Sample Pages &rarr;</a>' +
+            '</div>' +
           '</div>' +
         '</div>' +
 
@@ -437,6 +448,8 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               email: em,
+              consent: true,
+              source_path: "/quiz.html",
               path: "/quiz.html",
               utm_source: "quiz_" + profileKey
             })
