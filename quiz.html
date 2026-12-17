@@ -69,6 +69,11 @@
       color:var(--accent); font-weight:800; font-size:0.8rem; display:inline-flex; align-items:center;
       justify-content:center; flex-shrink:0; margin-top:1px;
     }
+    .balance-banner { background:#eef5f0; border:1.5px solid #c5ded0; color:#184e2c; border-radius:12px; padding:15px 18px; margin:0 0 18px; font-size:0.94rem; }
+    .balance-meter { display:flex; gap:5px; margin:8px 0 6px; }
+    .bm-seg { flex:1; height:7px; border-radius:999px; background:#dce5df; }
+    .bm-seg.ok { background:#2f7a4d; }
+    .bm-seg.load { background:#b4532a; }
     .back-link { background:none; border:none; color:var(--muted); font:inherit; font-size:0.86rem; cursor:pointer; padding:14px 0 0; text-decoration:underline; }
     .res-badge { display:inline-block; background:#7c2d12; color:#fff9f2; font-size:0.73rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; padding:5px 13px; border-radius:999px; margin-bottom:12px; }
     .res-box { background:var(--warm); border-left:4px solid var(--accent); border-radius:10px; padding:18px 20px; margin:18px 0; }
@@ -114,10 +119,10 @@
 
   <main class="wrap">
     <div id="quiz-header">
-      <span class="eyebrow">Free 2-Minute Root-Cause Self-Assessment &middot; Zero Clinical Labels</span>
-      <h1>What Hidden Root Pattern Is Quietly Draining Your Energy or Marriage?</h1>
+      <span class="eyebrow">Free 2-Minute Honest Balance &amp; Root-Cause Assessment &middot; Zero Clinical Labels</span>
+      <h1>Where Is Your Emotional Foundation Strong &mdash; and What Quietly Drains It?</h1>
       <p style="margin:0;color:#3d3834;font-size:1.05rem;">
-        Answer 8 honest everyday questions (90 seconds). You will immediately see which underlying dynamic is driving the loop &mdash; along with your concrete first shift, a free printable reflection sheet, and your matched reading path.
+        Answer 8 everyday questions honestly (90 seconds) &mdash; including the areas of home, marriage, and inner life that already feel warm and steady. You will see both your grounded strengths and any specific root pattern beneath the surface, along with a free printable reflection sheet and matched reading path.
       </p>
     </div>
 
@@ -145,17 +150,19 @@
   <script>
     var QUESTIONS = [
       {
-        q: "1. Around 9:00 PM on an ordinary weekday at home, what do you feel most often inside your chest?",
+        q: "1. Around 9:00 PM on an ordinary weekday at home, what feels truest inside your chest?",
         opts: [
+          { k: "grounded", t: "Genuine warmth and ease — home feels like a peaceful harbor, and I feel comfortable and connected around my partner or household." },
           { k: "marriage", t: "Quiet frustration that we function like polite household shift managers — or flare into the exact same circular argument over small things." },
-          { k: "guilt", t: "A heavy ledger of everyone else's moods — worrying whether someone in my family or circle is upset with me." },
+          { k: "guilt", t: "A heavy mental ledger of everyone else's moods — worrying whether someone in my family or circle is upset with me." },
           { k: "midlife", t: "High-functioning numbness: everything on paper looks handled, yet I feel strangely detached from the woman I used to be." },
           { k: "night", t: "Exhausted tiredness until my head hits the pillow — and then a sudden 2:00 or 3:00 A.M. mental replay that refuses to shut off." }
         ]
       },
       {
-        q: "2. When someone close to you is tense, disappointed, or distant, what is your body's automatic first reflex?",
+        q: "2. When someone close to you is tense, disappointed, or distant, how does your body naturally respond?",
         opts: [
+          { k: "grounded", t: "Calm, grounded empathy — I can care about what they are going through without losing my center or rushing to fix their mood." },
           { k: "marriage", t: "I step in to manage logistics, stabilize the house, or press for a talk — which somehow leaves me feeling even more alone." },
           { k: "guilt", t: "An internal hook catches immediately: I soften myself, over-explain, or rush to smooth the air so nobody sees me as difficult." },
           { k: "midlife", t: "I quietly pull inward behind competent armor because I simply have zero fuel left to carry another person's emotional weather." },
@@ -163,44 +170,49 @@
         ]
       },
       {
-        q: "3. What happens inside you on the rare afternoon you try to rest without being productive?",
+        q: "3. What actually happens inside you on an afternoon when you pause to rest without being productive?",
         opts: [
+          { k: "grounded", t: "Real replenishment — I can put tasks down without guilt and come back feeling genuinely rested, warm, and present." },
           { k: "marriage", t: "I notice ten unfinished chores nobody else will track if I drop the ball — so resting feels like falling behind." },
-          { k: "guilt", t: "An older built-in guilt whispers that resting while others need things makes me selfish or ungrateful." },
+          { k: "guilt", t: "An older built-in guilt whispers that resting while others might need things makes me selfish or ungrateful." },
           { k: "midlife", t: "I scroll or zone out in 'functional freeze,' yet don't actually come out feeling warm, nourished, or alive." },
           { k: "night", t: "As soon as the room goes quiet, every postponed question and emotional contradiction rushes to the surface at once." }
         ]
       },
       {
-        q: "4. Which childhood survival rule did you master earliest in life?",
+        q: "4. Looking back at your earliest family environment, which emotional baseline shaped you most?",
         opts: [
-          { k: "marriage", t: "“Be the capable one who holds everything together — don't lean, because leaning isn't safe.”" },
+          { k: "grounded", t: "Steady enough emotional safety — I was allowed to have feelings and honest limits without earning love through constant performance." },
+          { k: "marriage", t: "“Be the capable one who holds everything together — don't lean too much, because leaning isn't safe.”" },
           { k: "guilt", t: "“Be the easy, convenient good girl — dim your protest so the adults around you stay calm and approving.”" },
           { k: "midlife", t: "“Earn your place through reliability and competence — put your own desires on hold until everyone else is settled.”" },
           { k: "night", t: "“Stay hyper-alert to subtle shifts in tone and atmosphere before tension catches you off guard.”" }
         ]
       },
       {
-        q: "5. Why have conventional psychology tips ('just communicate more,' 'use I-statements,' 'set boundaries') fallen short for you?",
+        q: "5. When you express an honest need, preference, or boundary in everyday life, how does it usually unfold?",
         opts: [
-          { k: "marriage", t: "Because rehearsed communication scripts don't restore warmth or masculine-feminine polarity when I'm exhausted from over-functioning." },
-          { k: "guilt", t: "Because I know the boundary words in my head, yet three-day waves of guilt punish me in my stomach every time I say no." },
-          { k: "midlife", t: "Because tips try to patch my old caretaker role — when the truth is I have outgrown that inherited costume completely." },
-          { k: "night", t: "Because rational daytime logic never reaches my chest at 3:00 A.M. when daytime self-erasure comes due." }
+          { k: "grounded", t: "Cleanly and naturally — I can speak plainly without guilt, and my key relationships generally meet honesty with mutual respect." },
+          { k: "marriage", t: "Rehearsed communication scripts don't restore warmth or polarity — talks turn into dry logistics or defensiveness." },
+          { k: "guilt", t: "I know the boundary words in my head, yet waves of stomach-level guilt punish me afterward whenever I say no." },
+          { k: "midlife", t: "Surface tips only try to patch an old caretaker role — when the truth is I have outgrown that inherited costume completely." },
+          { k: "night", t: "I often mute what I really mean in daylight to keep things smooth — and then replay the conversation at 3:00 A.M." }
         ]
       },
       {
-        q: "6. Where do you notice physical armor sitting in your body most days?",
+        q: "6. When you check in with your body during an ordinary week, what physical baseline feels most familiar?",
         opts: [
-          { k: "marriage", t: "A braced sternum and tight shoulders — especially when walking into the kitchen or bedroom after days without non-transactional warmth." },
+          { k: "grounded", t: "Unbraced shoulders and steady breathing — everyday stress passes through naturally instead of locking into daily physical armor." },
+          { k: "marriage", t: "A braced sternum and tight shoulders — especially walking into the kitchen or bedroom after days without non-transactional warmth." },
           { k: "guilt", t: "A knot in the solar plexus or throat the split second before I have to state a real preference or decline a request." },
-          { k: "midlife", t: "A flat, heavy fatigue across the whole torso — like a battery that charges only to 22% no matter how long I sleep." },
-          { k: "night", t: "Shallow upper-chest breathing and a wired, alert mind inside an exhausted body after dark." }
+          { k: "midlife", t: "A flat, heavy fatigue across the torso — like an internal battery that charges only partway no matter how long I sleep." },
+          { k: "night", t: "Shallow upper-chest breathing and a wired, alert mind inside a tired body once the house goes dark." }
         ]
       },
       {
-        q: "7. If one quiet shift could happen over the next 30 days without dramatic blowups, which would bring the deepest relief?",
+        q: "7. Looking ahead at the next 30 days, which intention feels most honest for where you stand right now?",
         opts: [
+          { k: "grounded", t: "Protecting and gently deepening the calm, warm foundation I already have — nothing urgent feels broken right now." },
           { k: "marriage", t: "Retiring the invisible house-manager badge so real adult respect, warmth, and honest clarity return to my marriage." },
           { k: "guilt", t: "Dissolving the inner velcro hook so family sighs, manipulation, and disapproval pass right through without hijacking my peace." },
           { k: "midlife", t: "Thawing functional freeze and reclaiming an unhurried, unmistakably alive personal rhythm in this chapter of my life." },
@@ -208,8 +220,9 @@
         ]
       },
       {
-        q: "8. How do you prefer to integrate a deeper shift so it doesn't evaporate in 48 hours?",
+        q: "8. What kind of reflection supports you best when you read or journal?",
         opts: [
+          { k: "grounded", t: "Thoughtful, unhurried essays on emotional depth, clean conscience, and nurturing genuine warmth at home." },
           { k: "marriage", t: "Concrete two-sentence daylight scripts and a 14-day polarity reset that changes how I stand in the room." },
           { k: "guilt", t: "Guilt-proof real-world phrasing and daily micro-choices that separate clean conscience from inherited family debt." },
           { k: "midlife", t: "A gentle, structured 100-repetition rhythm rebuild that separates outgrown roles from what is still genuinely alive." },
@@ -232,6 +245,7 @@
         book_desc: "7 root-cause chapters, 4 marriage architecture maps, 16 word-for-word calm daylight scripts, fillable tablet/print reflection boxes, and a 14-day polarity tracker.",
         book_img: "/images/practicums/vol2-marriage-cover.webp",
         book_anchor: "/practicums.html#vol2",
+        sku: "vol2_marriage_17",
         buy_url: "https://buy.stripe.com/6oU28s5Ec9fY0NnfiP3Je0c",
         buy_label: "Instant Download — $17",
         essays: [
@@ -253,6 +267,7 @@
         book_desc: "7 root-cause chapters, the Velcro Hook Law map, 16 guilt-proof scripts for mothers, siblings, and partners, and 52 fillable tablet/print boxes.",
         book_img: "/images/practicums/vol3-family-cover.webp",
         book_anchor: "/practicums.html#vol3",
+        sku: "vol3_family_17",
         buy_url: "https://buy.stripe.com/9B600k8QogIq7bL4Eb3Je0d",
         buy_label: "Instant Download — $17",
         essays: [
@@ -274,6 +289,7 @@
         book_desc: "7 deep chapters, the 100 Quiet Repetitions Rebuilding Curve, 16 calm scripts for protecting your pace, and 58 fillable tablet/print reflection fields.",
         book_img: "/images/practicums/vol4-midlife-cover.webp",
         book_anchor: "/practicums.html#vol4",
+        sku: "vol4_midlife_17",
         buy_url: "https://buy.stripe.com/4gM6oIgiQ0Js0NndaH3Je0e",
         buy_label: "Instant Download — $17",
         essays: [
@@ -295,6 +311,7 @@
         book_desc: "Begin tonight with our complimentary 32-page 3 A.M. Book & 7-Evening Practicum below, and explore the complete 4-volume interactive library.",
         book_img: "/images/practicums/vol1-3am-cover.webp",
         book_anchor: "/practicums.html#bundle",
+        sku: "bundle_34",
         buy_url: "https://buy.stripe.com/eVq4gA0jScsa9jT0nV3Je0f",
         buy_label: "Unlock All 4 Volumes — $34",
         essays: [
@@ -302,7 +319,36 @@
           { t: "How to Stop Absorbing Other People’s Emotions: Grounded Empathy vs. Merging", u: "/articles/how-to-stop-absorbing-other-peoples-emotions-grounded-empathy-vs-merging/" },
           { t: "How to Stop Chasing Closure After a Breakup or Betrayal", u: "/articles/how-to-stop-chasing-closure-after-a-breakup-or-betrayal/" }
         ]
+      },
+      grounded: {
+        tag: "BALANCED FOUNDATION · OPEN-HEARTED STEADINESS",
+        title: "A Warm, Self-Possessed Baseline: Nothing Urgent Is Broken — Your Foundation Carries Real Warmth",
+        summary: "Your answers reflect something rare and genuinely worth honoring: across most of your everyday life — at home, in your body, and in your close relationships — you are operating from an open-hearted, self-possessed baseline rather than chronic survival armor.",
+        why_surface_fails: "Much of modern pop-psychology tries to convince every reflective woman that she is secretly broken and needs endless fixing. When your foundation is already steady, hunting for artificial problems only creates unnecessary self-monitoring. What serves you best is quiet nourishment — protecting your natural pace, clean conscience, and unforced warmth.",
+        first_shift: "Treat your current steadiness as a living garden rather than an accident: keep protecting unhurried evening warmth, clear truth in daylight, and guilt-free rest before small seasonal pressures accumulate.",
+        worksheet_title: "Free Printable PDF: Survival Floor vs. Open Heart Room-State Check",
+        worksheet_url: "/downloads/worksheets/03-Survival-Belly-vs-Open-Heart-State-Check.pdf",
+        book_vol: "Optional Deeper Reading · Complete 4-Volume Contemplative Library",
+        book_title: "Explore Our Contemplative Practicums Whenever a Theme Calls to You",
+        book_desc: "You don't need an emergency intervention — start with our complimentary 32-page contemplative book above, or browse the complete 4-volume library at your leisure.",
+        book_img: "/images/practicums/vol1-3am-cover.webp",
+        book_anchor: "/practicums.html",
+        sku: "bundle_34",
+        buy_url: "/practicums.html",
+        buy_label: "Browse the Practicum Library",
+        essays: [
+          { t: "What Feminine Energy Actually Is (Beyond Clichés & Performance)", u: "/articles/what-feminine-energy-actually-is-beyond-cliches/" },
+          { t: "Emotional Detachment vs. Healthy Non-Attachment in Love", u: "/articles/emotional-detachment-vs-healthy-non-attachment-in-love/" },
+          { t: "Building a Warm Home Atmosphere Without Over-Functioning", u: "/articles/building-a-warm-home-atmosphere-1000-suns-feminine-field/" }
+        ]
       }
+    };
+
+    var STRAIN_LABELS = {
+      marriage: "marriage polarity & household over-functioning",
+      guilt: "inherited family guilt & the good-girl bargain",
+      midlife: "midlife fatigue & outgrown caretaker roles",
+      night: "nighttime mental replay & absorbed tension"
     };
 
     var curIdx = 0;
@@ -314,7 +360,7 @@
       document.getElementById("q-prog").style.width = (((curIdx + 1) / QUESTIONS.length) * 100) + "%";
       document.getElementById("q-text").textContent = item.q;
       document.getElementById("q-back").style.display = curIdx > 0 ? "inline-block" : "none";
-      var letters = ["A", "B", "C", "D"];
+      var letters = ["A", "B", "C", "D", "E"];
       var box = document.getElementById("q-opts");
       box.innerHTML = "";
       item.opts.forEach(function (op, i) {
@@ -345,15 +391,26 @@
     }
 
     function showResult() {
+      var groundedCount = 0;
       var counts = { marriage: 0, guilt: 0, midlife: 0, night: 0 };
-      answers.forEach(function (k) { counts[k] = (counts[k] || 0) + 1; });
-      // Tie-break prefers Q1 & Q7 weight
-      counts[answers[0]] += 0.4;
-      counts[answers[6]] += 0.3;
-      var win = "marriage";
-      Object.keys(counts).forEach(function (k) {
-        if (counts[k] > counts[win]) win = k;
+      answers.forEach(function (k) {
+        if (k === "grounded") {
+          groundedCount++;
+        } else if (counts.hasOwnProperty(k)) {
+          counts[k] = (counts[k] || 0) + 1;
+        }
       });
+      // Tie-break prefers Q1 & Q7 weight only when they selected a strain pattern
+      if (answers[0] && answers[0] !== "grounded" && counts.hasOwnProperty(answers[0])) counts[answers[0]] += 0.35;
+      if (answers[6] && answers[6] !== "grounded" && counts.hasOwnProperty(answers[6])) counts[answers[6]] += 0.3;
+
+      var topStrain = "marriage";
+      Object.keys(counts).forEach(function (k) {
+        if (counts[k] > counts[topStrain]) topStrain = k;
+      });
+
+      var isGroundedWinner = (groundedCount >= 6) || (counts[topStrain] === 0);
+      var win = isGroundedWinner ? "grounded" : topStrain;
       var pr = PROFILES[win];
       document.getElementById("quiz-header").style.display = "none";
       document.getElementById("q-view").style.display = "none";
@@ -364,18 +421,58 @@
         return '<a class="essay-item" href="' + e.u + '"><span>' + e.t + '</span><span>Read &rarr;</span></a>';
       }).join("");
 
-      var priceHtml = win === "night"
-        ? '<div class="price-pill"><span class="p-now">$34</span><span class="p-old">$87</span><span class="p-save">Complete 4-Book Bundle &middot; Save 60%</span></div>'
-        : '<div class="price-pill"><span class="p-now">$17</span><span class="p-old">$29</span><span class="p-save">Reader Launch Edition &middot; Save 41%</span></div>';
+      var meterSegs = "";
+      for (var m = 0; m < QUESTIONS.length; m++) {
+        meterSegs += '<span class="bm-seg ' + (m < groundedCount ? 'ok' : 'load') + '"></span>';
+      }
+      var balanceHtml = "";
+      if (isGroundedWinner) {
+        var minorNote = (groundedCount < 8 && counts[topStrain] > 0)
+          ? ' The only minor friction point you noted touches <strong>' + STRAIN_LABELS[topStrain] + '</strong> &mdash; easy to keep clear without fixing what already works.'
+          : ' Across all 8 everyday checkpoints, your emotional and relational rhythm shows genuine steadiness.';
+        balanceHtml =
+          '<div class="balance-banner">' +
+            '<strong>Balance Score: ' + groundedCount + ' of 8 Everyday Areas Warm &amp; Steady</strong>' +
+            '<div class="balance-meter">' + meterSegs + '</div>' +
+            '<div>' + minorNote + '</div>' +
+          '</div>';
+      } else if (groundedCount >= 3) {
+        balanceHtml =
+          '<div class="balance-banner">' +
+            '<strong>Grounded Strengths Detected: ' + groundedCount + ' of 8 Areas Already Steady</strong>' +
+            '<div class="balance-meter">' + meterSegs + '</div>' +
+            '<div>Much of your home and daily life is already on solid footing &mdash; you do not need a total life overhaul. Your energy leak is concentrated specifically in the single root pattern below.</div>' +
+          '</div>';
+      } else {
+        balanceHtml =
+          '<div class="balance-banner" style="background:#fbf5ec;border-color:#e2cfb2;color:#5c2d14;">' +
+            '<strong>Current Load Balance: ' + groundedCount + ' of 8 Areas Steady &middot; ' + (8 - groundedCount) + ' Areas Carrying Active Strain</strong>' +
+            '<div class="balance-meter">' + meterSegs + '</div>' +
+            '<div>Your nervous system has been holding weight across several fronts at once. Starting with the primary root pattern below takes pressure off the whole system first.</div>' +
+          '</div>';
+      }
+
+      var priceHtml = "";
+      if (win === "grounded") {
+        priceHtml = '<div style="margin:10px 0 14px;font-size:0.88rem;font-weight:700;color:#184e2c;">No urgent fix needed &middot; Optional deeper reading anytime</div>';
+      } else if (win === "night") {
+        priceHtml = '<div class="price-pill"><span class="p-now">$34</span><span class="p-old">$87</span><span class="p-save">Complete 4-Book Bundle &middot; Save 60%</span></div>';
+      } else {
+        priceHtml = '<div class="price-pill"><span class="p-now">$17</span><span class="p-old">$29</span><span class="p-save">Reader Launch Edition &middot; Save 41%</span></div>';
+      }
+
+      var whyHeading = win === "grounded" ? "Why Protecting What Already Works Matters" : "Why Surface Advice Kept Falling Short";
+      var shiftHeading = win === "grounded" ? "How to Nourish This Foundation" : "Your First Grounded Shift Today";
 
       rv.innerHTML =
-        '<span class="res-badge">' + pr.tag + '</span>' +
+        balanceHtml +
+        '<span class="res-badge"' + (win === "grounded" ? ' style="background:#1e6339;"' : '') + '>' + pr.tag + '</span>' +
         '<h2 style="font-size:clamp(1.5rem,3vw,2.05rem);margin:0 0 12px;">' + pr.title + '</h2>' +
         '<p style="font-size:1.04rem;color:#2c2825;margin:0 0 14px;">' + pr.summary + '</p>' +
-        '<div class="res-box">' +
-          '<strong style="display:block;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:#7c2d12;margin-bottom:5px;">Why Surface Advice Kept Falling Short</strong>' +
+        '<div class="res-box"' + (win === "grounded" ? ' style="border-left-color:#1e6339;"' : '') + '>' +
+          '<strong style="display:block;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:' + (win === "grounded" ? '#1e6339' : '#7c2d12') + ';margin-bottom:5px;">' + whyHeading + '</strong>' +
           '<p style="margin:0 0 12px;font-size:0.96rem;">' + pr.why_surface_fails + '</p>' +
-          '<strong style="display:block;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:#7c2d12;margin-bottom:5px;">Your First Grounded Shift Today</strong>' +
+          '<strong style="display:block;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:' + (win === "grounded" ? '#1e6339' : '#7c2d12') + ';margin-bottom:5px;">' + shiftHeading + '</strong>' +
           '<p style="margin:0;font-size:0.96rem;font-weight:600;">' + pr.first_shift + '</p>' +
         '</div>' +
 
@@ -387,6 +484,7 @@
             '<input type="email" id="qz-email" required placeholder="Enter your best email address…" />' +
             '<button type="submit" class="btn-primary" id="qz-btn">Send My Free 32-Page Book &rarr;</button>' +
           '</form>' +
+          '<div style="margin-top:7px;font-size:0.79rem;color:var(--muted);">By requesting the free book, you agree to receive your download link and occasional quiet essays by email (<a href="/privacy.html">Privacy Policy</a> &middot; 1-click unsubscribe).</div>' +
           '<div id="qz-msg" style="margin-top:10px;font-size:0.9rem;"></div>' +
           '<div style="margin-top:12px;padding-top:10px;border-top:1px dashed #dfd3be;font-size:0.88rem;">' +
             'Instant 1-page printable worksheet: <a href="' + pr.worksheet_url + '" target="_blank" style="font-weight:700;">' + pr.worksheet_title + ' (Download PDF) &rarr;</a>' +
@@ -401,7 +499,7 @@
             '<p style="margin:0;font-size:0.92rem;color:#4a443e;">' + pr.book_desc + '</p>' +
             priceHtml +
             '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">' +
-              '<a class="btn-primary" href="' + pr.buy_url + '">' + pr.buy_label + ' &rarr;</a>' +
+              '<a class="btn-primary" href="' + pr.buy_url + '" onclick="if(window.dpOpenPaddleCheckout && window.dpOpenPaddleCheckout(\'' + pr.sku + '\')){event.preventDefault();return false;}">' + pr.buy_label + ' &rarr;</a>' +
               '<a href="' + pr.book_anchor + '" style="font-size:0.9rem;font-weight:700;padding:10px 14px;border:1px solid #d7c9b3;border-radius:9px;text-decoration:none;background:#fff;">Preview Sample Pages &rarr;</a>' +
             '</div>' +
           '</div>' +
@@ -473,6 +571,7 @@
 
     renderQ();
   </script>
+  <script defer src="/dp-paddle.js"></script>
   <script defer src="/dp-sensor.js"></script>
 </body>
 </html>
