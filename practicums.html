@@ -59,10 +59,19 @@
     .bundle-fans { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
     .bundle-fans img { width:100%; border-radius:7px; box-shadow:0 8px 20px rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.15); }
     .vol-grid { display:grid; gap:28px; margin-bottom:54px; }
-    .vol-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px; display:grid; grid-template-columns:230px 1fr; gap:30px; align-items:start; box-shadow:0 6px 24px rgba(25,24,23,0.04); }
-    .vol-visual img { width:100%; border-radius:10px; box-shadow:0 10px 26px rgba(25,24,23,0.13); display:block; }
-    .peek-btn { width:100%; margin-top:10px; background:var(--warm); border:1px solid #d8cab3; border-radius:999px; padding:7px 12px; font:inherit; font-size:0.8rem; font-weight:700; color:var(--ink); cursor:pointer; }
-    .peek-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .vol-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px; display:grid; grid-template-columns:255px 1fr; gap:30px; align-items:start; box-shadow:0 6px 24px rgba(25,24,23,0.04); }
+    .vol-visual img { width:100%; border-radius:10px; box-shadow:0 10px 26px rgba(25,24,23,0.13); display:block; cursor:zoom-in; transition:transform 0.18s ease; }
+    .vol-visual img:hover { transform:scale(1.015); }
+    .slide-cap { font-size:0.75rem; color:var(--muted); text-align:center; margin:7px 0 6px; font-weight:600; min-height:1.15em; }
+    .slide-pills { display:grid; grid-template-columns:repeat(5, 1fr); gap:4px; }
+    .sp-btn { background:var(--warm); border:1px solid #d8cab3; border-radius:7px; padding:5px 2px; font:inherit; font-size:0.68rem; font-weight:700; color:var(--ink); cursor:pointer; text-align:center; line-height:1.15; }
+    .sp-btn.active, .sp-btn:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .zoom-hint { display:block; width:100%; margin-top:6px; background:none; border:none; color:var(--accent); font-size:0.76rem; font-weight:700; cursor:pointer; text-align:center; text-decoration:underline; }
+    .living-strip { background:#F5EFE6; border:1px solid #DFD2BE; border-radius:10px; padding:9px 12px; margin:10px 0 14px; font-size:0.83rem; color:#2D2723; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .lb-bg { position:fixed; inset:0; background:rgba(18,14,11,0.86); backdrop-filter:blur(5px); z-index:120; display:none; align-items:center; justify-content:center; padding:16px; flex-direction:column; }
+    .lb-bg img { max-width:min(94vw, 760px); max-height:82vh; border-radius:10px; box-shadow:0 20px 60px rgba(0,0,0,0.5); background:#fff; }
+    .lb-bar { display:flex; gap:10px; align-items:center; margin-top:12px; color:#FFFBF5; font-size:0.9rem; flex-wrap:wrap; justify-content:center; }
+    .lb-btn { background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.3); border-radius:999px; padding:7px 16px; font:inherit; font-size:0.84rem; font-weight:700; cursor:pointer; }
     .badge-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
     .badge { font-size:0.71rem; font-weight:800; text-transform:uppercase; letter-spacing:0.11em; padding:4px 11px; border-radius:999px; }
     .b-pick { background:#7c2d12; color:#fff9f2; }
@@ -157,69 +166,111 @@
     <div class="vol-grid">
       <!-- VOL I (FREE) -->
       <article class="vol-card" id="vol1">
-        <div class="vol-visual">
-          <img id="img-vol1" src="/images/practicums/vol1-3am-cover.webp" alt="Volume I: Why Your Mind Won't Shut Off at 3 A.M." />
-          <button type="button" class="peek-btn" onclick="togglePeek('img-vol1', '/images/practicums/vol1-3am-cover.webp', '/images/practicums/vol1-3am-inside.webp', this)">Peek Inside Sample Page &rarr;</button>
+        <div class="vol-visual" data-vol="vol1">
+          <img id="img-vol1" src="/images/practicums/vol1-slide-1.webp" alt="Volume I: Why Your Mind Won't Shut Off at 3 A.M." onclick="openSpreadZoom('vol1')" />
+          <div class="slide-cap" id="cap-vol1">1/5 &middot; Book Cover (32 Pages)</div>
+          <div class="slide-pills">
+            <button type="button" class="sp-btn active" onclick="setSpread('vol1',0,this)">Cover</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol1',1,this)">Map</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol1',2,this)">Sample</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol1',3,this)">Scripts</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol1',4,this)">Tracker</button>
+          </div>
+          <button type="button" class="zoom-hint" onclick="openSpreadZoom('vol1')">🔍 Tap to Enlarge Inside Pages (5 Spreads)</button>
         </div>
         <div>
           <div class="badge-row">
-            <span class="badge b-pick">Volume I &middot; Complimentary Reader’s Edition</span>
-            <span class="badge b-spec">32 Pages &middot; 35 Fillable Fields</span>
+            <span class="badge b-pick">Volume I &middot; Complimentary 3-in-1 Living Edition</span>
+            <span class="badge b-spec">32 Pages &middot; 35 Fillable Fields &middot; 21 Checkboxes</span>
           </div>
           <h2 style="margin:0 0 8px;font-size:1.5rem;">Why Your Mind Won’t Shut Off at 3 A.M. &mdash; And Where a Woman’s Strength Actually Goes</h2>
           <p style="margin:0;color:#44403c;font-size:0.97rem;">A calm root-cause book &amp; 7-evening guided practicum on daytime self-erasure, the armored chest, and returning to your own life line.</p>
+          <div class="living-strip">
+            <span><strong>📱 Phone Web Companion</strong> (auto-saved)</span>
+            <span><strong>🎧 3-Min Bedside Audio</strong></span>
+            <span><strong>🗂 2 Phone SOS Cards (9:16)</strong></span>
+            <span><strong>📄 Fillable iPad &amp; Print PDF</strong></span>
+          </div>
           <ul class="specs-ul">
             <li><strong>4 visual mechanism maps &amp; body charts:</strong> trace how muted daytime truth turns into 3:14 A.M. alertness.</li>
-            <li><strong>Filled-in handwritten example + 8 word-for-word daytime scripts:</strong> zero blank-page paralysis.</li>
-            <li><strong>Hyperlinked right-edge tabs:</strong> tap directly on iPad / GoodNotes, type on laptop, or print on paper.</li>
+            <li><strong>Filled-in handwritten example + 8 word-for-word daytime scripts:</strong> zero blank-page paralysis, plus 1-tap rehearsal with our AI Coach.</li>
+            <li><strong>Works comfortably on your iPhone, iPad / GoodNotes, laptop, or paper:</strong> instant mobile kit unlocks on screen the second you enter your email.</li>
           </ul>
           <div class="price-bar">
-            <div><span class="p-now">$0</span> <span style="font-size:0.88rem;color:#166534;font-weight:700;">Free Instant Reader Gift</span></div>
-            <button type="button" class="btn-buy" onclick="openCheckout('free_vol1', 'Volume I: Why Your Mind Won’t Shut Off at 3 A.M. (32 Pages)', '$0 Free')">Send Free 32-Page Book &rarr;</button>
+            <div><span class="p-now">$0</span> <span style="font-size:0.88rem;color:#166534;font-weight:700;">Free Instant 3-in-1 Reader Gift</span></div>
+            <button type="button" class="btn-buy" onclick="openCheckout('free_vol1', 'Volume I: Why Your Mind Won’t Shut Off at 3 A.M. (32-Page Book + Audio + Phone Companion)', '$0 Free')">Unlock Free Book + Audio Kit &rarr;</button>
           </div>
         </div>
       </article>
 
       <!-- VOL II (MARRIAGE $17) -->
       <article class="vol-card" id="vol2">
-        <div class="vol-visual">
-          <img id="img-vol2" src="/images/practicums/vol2-marriage-cover.webp" alt="Volume II: Two Whole Foundations Marriage Practicum" loading="lazy" />
-          <button type="button" class="peek-btn" onclick="togglePeek('img-vol2', '/images/practicums/vol2-marriage-cover.webp', '/images/practicums/vol2-marriage-inside.webp', this)">Peek Inside Sample Page &rarr;</button>
+        <div class="vol-visual" data-vol="vol2">
+          <img id="img-vol2" src="/images/practicums/vol2-slide-1.webp" alt="Volume II: Two Whole Foundations Marriage Practicum" loading="lazy" onclick="openSpreadZoom('vol2')" />
+          <div class="slide-cap" id="cap-vol2">1/5 &middot; Book Cover (44 Pages)</div>
+          <div class="slide-pills">
+            <button type="button" class="sp-btn active" onclick="setSpread('vol2',0,this)">Cover</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol2',1,this)">Map</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol2',2,this)">Sample</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol2',3,this)">Scripts</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol2',4,this)">Tracker</button>
+          </div>
+          <button type="button" class="zoom-hint" onclick="openSpreadZoom('vol2')">🔍 Tap to Enlarge Inside Pages (5 Spreads)</button>
         </div>
         <div>
           <div class="badge-row">
             <span class="badge b-pick">Volume II &middot; Most Popular for Marriage</span>
             <span class="badge b-spec">44 Pages &middot; 49 Fillable Fields &middot; 31 Checkboxes</span>
-            <span class="badge b-ther">Practitioner Adjunct Favorite</span>
+            <span class="badge b-ther">3-in-1 Living Edition</span>
           </div>
           <h2 style="margin:0 0 8px;font-size:1.5rem;">Two Whole Foundations: Ending Silent Resentment &amp; the Roommate Flatline in Marriage</h2>
           <p style="margin:0;color:#44403c;font-size:0.97rem;">A 44-page root-cause book &amp; 14-day interactive practicum on one-sided household carrying, what actually happens inside male shutdown, and restoring respect without begging.</p>
+          <div class="living-strip">
+            <span><strong>📱 Interactive Phone Companion</strong></span>
+            <span><strong>🎧 3-Min 9 PM Flashpoint Audio</strong></span>
+            <span><strong>🗂 2 Marriage SOS Cards (9:16)</strong></span>
+            <span><strong>📄 44-Page Fillable PDF</strong></span>
+          </div>
           <ul class="specs-ul">
             <li><strong>7 root-cause chapters + 7 guided practice sheets:</strong> step out of the Manager-Wife / Passive-Tenant loop without coldness or ultimatums.</li>
-            <li><strong>4 custom marriage architecture maps:</strong> Lean vs. Two Whole Pillars &amp; Survival Belly vs. Open Chest warmth.</li>
+            <li><strong>4 custom marriage architecture maps:</strong> Pursue–Shutdown Exit Circuit, Two Whole Pillars &amp; Magnetic Self-Possession.</li>
             <li><strong>16 calm daylight scripts + 14-day polarity tracker + 2 marriage SOS cards</strong> for 9:00 PM flashpoints.</li>
           </ul>
           <div class="price-bar">
             <div><span class="p-now">$17</span><span class="p-old">$29</span> <span style="font-size:0.84rem;color:var(--accent);font-weight:700;">Launch Reader Price (Save 41%)</span></div>
-            <button type="button" class="btn-buy" onclick="openCheckout('vol2_marriage_17', 'Volume II: Two Whole Foundations — Marriage Practicum (44 Pages)', '$17')">Get Volume II &mdash; $17 &rarr;</button>
+            <button type="button" class="btn-buy" onclick="openCheckout('vol2_marriage_17', 'Volume II: Two Whole Foundations — Marriage Practicum (44 Pages + Audio + Phone Companion)', '$17')">Get Volume II &mdash; $17 &rarr;</button>
           </div>
         </div>
       </article>
 
       <!-- VOL III (FAMILY & GUILT $17) -->
       <article class="vol-card" id="vol3">
-        <div class="vol-visual">
-          <img id="img-vol3" src="/images/practicums/vol3-family-cover.webp" alt="Volume III: Unhooked & Self-Possessed Family Practicum" loading="lazy" />
-          <button type="button" class="peek-btn" onclick="togglePeek('img-vol3', '/images/practicums/vol3-family-cover.webp', '/images/practicums/vol3-family-inside.webp', this)">Peek Inside Sample Page &rarr;</button>
+        <div class="vol-visual" data-vol="vol3">
+          <img id="img-vol3" src="/images/practicums/vol3-slide-1.webp" alt="Volume III: Unhooked & Self-Possessed Family Practicum" loading="lazy" onclick="openSpreadZoom('vol3')" />
+          <div class="slide-cap" id="cap-vol3">1/5 &middot; Book Cover (44 Pages)</div>
+          <div class="slide-pills">
+            <button type="button" class="sp-btn active" onclick="setSpread('vol3',0,this)">Cover</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol3',1,this)">Map</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol3',2,this)">Sample</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol3',3,this)">Scripts</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol3',4,this)">SOS Card</button>
+          </div>
+          <button type="button" class="zoom-hint" onclick="openSpreadZoom('vol3')">🔍 Tap to Enlarge Inside Pages (5 Spreads)</button>
         </div>
         <div>
           <div class="badge-row">
             <span class="badge b-pick">Volume III &middot; Boundaries &amp; Adult Daughters</span>
             <span class="badge b-spec">44 Pages &middot; 52 Fillable Fields &middot; 37 Checkboxes</span>
-            <span class="badge b-ther">Practitioner Adjunct Favorite</span>
+            <span class="badge b-ther">3-in-1 Living Edition</span>
           </div>
           <h2 style="margin:0 0 8px;font-size:1.5rem;">Unhooked &amp; Self-Possessed: Stepping Out of Guilt, Family Scripts &amp; the Good-Girl Bargain</h2>
           <p style="margin:0;color:#44403c;font-size:0.97rem;">A 44-page root-cause book &amp; 14-day interactive practicum for adult daughters ready to honor parents without parenting them and dissolve every internal velcro hook manipulation pulls on.</p>
+          <div class="living-strip">
+            <span><strong>📱 Interactive Phone Companion</strong></span>
+            <span><strong>🎧 3-Min Family Call Audio Reset</strong></span>
+            <span><strong>🗂 2 Guilt-Proof Phone Cards (9:16)</strong></span>
+            <span><strong>📄 44-Page Fillable PDF</strong></span>
+          </div>
           <ul class="specs-ul">
             <li><strong>7 root-cause chapters + 7 practice sheets:</strong> end parentification and three-day phone-call guilt hangovers without estrangement theater.</li>
             <li><strong>4 visual maps:</strong> the Inverted Family Tree, the Velcro Hook Law, and Clean Conscience vs. Omnipotent Guilt.</li>
@@ -227,25 +278,39 @@
           </ul>
           <div class="price-bar">
             <div><span class="p-now">$17</span><span class="p-old">$29</span> <span style="font-size:0.84rem;color:var(--accent);font-weight:700;">Launch Reader Price (Save 41%)</span></div>
-            <button type="button" class="btn-buy" onclick="openCheckout('vol3_family_17', 'Volume III: Unhooked & Self-Possessed — Guilt & Family Practicum (44 Pages)', '$17')">Get Volume III &mdash; $17 &rarr;</button>
+            <button type="button" class="btn-buy" onclick="openCheckout('vol3_family_17', 'Volume III: Unhooked & Self-Possessed — Guilt & Family Practicum (44 Pages + Audio + Phone Companion)', '$17')">Get Volume III &mdash; $17 &rarr;</button>
           </div>
         </div>
       </article>
 
       <!-- VOL IV (MIDLIFE & FREEZE $17) -->
       <article class="vol-card" id="vol4">
-        <div class="vol-visual">
-          <img id="img-vol4" src="/images/practicums/vol4-midlife-cover.webp" alt="Volume IV: The Quiet Return to Yourself Midlife Practicum" loading="lazy" />
-          <button type="button" class="peek-btn" onclick="togglePeek('img-vol4', '/images/practicums/vol4-midlife-cover.webp', '/images/practicums/vol4-midlife-inside.webp', this)">Peek Inside Sample Page &rarr;</button>
+        <div class="vol-visual" data-vol="vol4">
+          <img id="img-vol4" src="/images/practicums/vol4-slide-1.webp" alt="Volume IV: The Quiet Return to Yourself Midlife Practicum" loading="lazy" onclick="openSpreadZoom('vol4')" />
+          <div class="slide-cap" id="cap-vol4">1/5 &middot; Book Cover (44 Pages)</div>
+          <div class="slide-pills">
+            <button type="button" class="sp-btn active" onclick="setSpread('vol4',0,this)">Cover</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol4',1,this)">Map</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol4',2,this)">Sample</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol4',3,this)">Scripts</button>
+            <button type="button" class="sp-btn" onclick="setSpread('vol4',4,this)">SOS Card</button>
+          </div>
+          <button type="button" class="zoom-hint" onclick="openSpreadZoom('vol4')">🔍 Tap to Enlarge Inside Pages (5 Spreads)</button>
         </div>
         <div>
           <div class="badge-row">
             <span class="badge b-pick">Volume IV &middot; Midlife Awakening &amp; Burnout</span>
             <span class="badge b-spec">44 Pages &middot; 58 Fillable Fields &middot; 39 Checkboxes</span>
-            <span class="badge b-ther">Practitioner Adjunct Favorite</span>
+            <span class="badge b-ther">3-in-1 Living Edition</span>
           </div>
           <h2 style="margin:0 0 8px;font-size:1.5rem;">The Quiet Return to Yourself: Midlife Awakening, Functional Freeze &amp; Reclaiming Your Own Life Line</h2>
           <p style="margin:0;color:#44403c;font-size:0.97rem;">A 44-page root-cause book &amp; 14-day interactive practicum for women who built a dependable life for everyone else &mdash; and are ready for a second chapter that genuinely belongs to them.</p>
+          <div class="living-strip">
+            <span><strong>📱 Interactive Phone Companion</strong></span>
+            <span><strong>🎧 3-Min Freeze-Thaw Audio Reset</strong></span>
+            <span><strong>🗂 2 Midlife Phone Cards (9:16)</strong></span>
+            <span><strong>📄 44-Page Fillable PDF</strong></span>
+          </div>
           <ul class="specs-ul">
             <li><strong>7 deep chapters + 7 guided practice sheets:</strong> thaw high-functioning numbness and separate outgrown costumes from living treasures.</li>
             <li><strong>4 architecture maps:</strong> Clean Effort vs. Self-Abandonment &amp; the 100 Quiet Repetitions Rebuilding Curve.</li>
@@ -253,7 +318,7 @@
           </ul>
           <div class="price-bar">
             <div><span class="p-now">$17</span><span class="p-old">$29</span> <span style="font-size:0.84rem;color:var(--accent);font-weight:700;">Launch Reader Price (Save 41%)</span></div>
-            <button type="button" class="btn-buy" onclick="openCheckout('vol4_midlife_17', 'Volume IV: The Quiet Return to Yourself — Midlife Practicum (44 Pages)', '$17')">Get Volume IV &mdash; $17 &rarr;</button>
+            <button type="button" class="btn-buy" onclick="openCheckout('vol4_midlife_17', 'Volume IV: The Quiet Return to Yourself — Midlife Practicum (44 Pages + Audio + Phone Companion)', '$17')">Get Volume IV &mdash; $17 &rarr;</button>
           </div>
         </div>
       </article>
@@ -261,10 +326,10 @@
 
     <!-- 6 FREE PRINTABLE WORKSHEETS -->
     <section id="free-worksheets" style="padding-top:36px;border-top:1px solid var(--border);">
-      <span class="eyebrow">Complimentary Single-Page PDF Tools &middot; Readers &amp; Therapists</span>
-      <h2 style="font-size:clamp(1.6rem,3vw,2.15rem);margin:12px 0 10px;">6 Free Printable Root-Cause Reflection Sheets</h2>
+      <span class="eyebrow">Complimentary Single-Page Fillable &amp; Printable PDF Tools &middot; Readers &amp; Therapists</span>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.15rem);margin:12px 0 10px;">6 Free Fillable &amp; Printable Root-Cause Reflection Sheets</h2>
       <p style="margin:0 0 18px;color:#3f3a36;max-width:780px;">
-        Download, print on US Letter / A4 paper, or annotate on your tablet. Practicing psychologists and therapists are welcome to share these single-page non-clinical reflection sheets intact with clients between sessions.
+        Type directly into interactive fields on your phone, laptop, or tablet &mdash; or print on US Letter / A4 paper. Practicing psychologists and therapists are welcome to share these single-page non-clinical reflection sheets intact with clients between sessions.
       </p>
       <div class="ws-grid">
         <div class="ws-card">
@@ -352,7 +417,60 @@
     <div><a href="/">Home</a> &middot; <a href="/quiz.html">2-Min Quiz</a> &middot; <a href="/practicums.html">Practicums</a> &middot; <a href="/#pillars">8 Pillars</a> &middot; <a href="/about.html">About</a> &middot; <a href="/for-practitioners.html">For Practitioners</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/impressum.html">Legal Notice</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></div>
   </footer>
 
+  <!-- SPREAD LIGHTBOX ZOOM -->
+  <div class="lb-bg" id="lb-modal" onclick="if(event.target===this)closeSpreadZoom()">
+    <img id="lb-img" src="" alt="Inside Spread Preview" />
+    <div class="lb-bar">
+      <button type="button" class="lb-btn" onclick="stepSpreadZoom(-1)">&larr; Prev Page</button>
+      <span id="lb-cap" style="font-weight:700;"></span>
+      <button type="button" class="lb-btn" onclick="stepSpreadZoom(1)">Next Page &rarr;</button>
+      <button type="button" class="lb-btn" onclick="closeSpreadZoom()">&times; Close</button>
+    </div>
+  </div>
+
   <script>
+    var SPREAD_LABELS = {
+      vol1: ["1/5 · Book Cover (32 Pages)", "2/5 · 3 A.M. Mechanism & Body Map", "3/5 · Filled Handwritten Sample (Zero Blank-Page Stress)", "4/5 · Word-for-Word Daytime Scripts", "5/5 · Interactive 7-Night Unwinding Tracker"],
+      vol2: ["1/5 · Book Cover (44 Pages)", "2/5 · Pursue–Shutdown Spiral & Exit Map", "3/5 · Filled Handwritten Sample Page", "4/5 · 16 Sovereign Marriage Scripts", "5/5 · 14-Day Marriage Polarity Tracker"],
+      vol3: ["1/5 · Book Cover (44 Pages)", "2/5 · Inverted Family Tree & Velcro Hook Map", "3/5 · Filled Handwritten Sample Page", "4/5 · 16 Guilt-Proof Family Scripts", "5/5 · 60-Sec Family Call SOS Card"],
+      vol4: ["1/5 · Book Cover (44 Pages)", "2/5 · Midlife Bifurcation & Energy Map", "3/5 · Filled Handwritten Sample Page", "4/5 · 16 Second-Adulthood Scripts", "5/5 · Functional Freeze Thaw SOS Card"]
+    };
+    var SPREAD_STATE = { vol1: 0, vol2: 0, vol3: 0, vol4: 0 };
+    var LB_ACTIVE_VOL = "vol1";
+
+    function setSpread(vol, idx, btn) {
+      SPREAD_STATE[vol] = idx;
+      var im = document.getElementById("img-" + vol);
+      var cap = document.getElementById("cap-" + vol);
+      if (im) im.src = "/images/practicums/" + vol + "-slide-" + (idx + 1) + ".webp";
+      if (cap) cap.textContent = SPREAD_LABELS[vol][idx];
+      var wrap = document.querySelector('.vol-visual[data-vol="' + vol + '"]');
+      if (wrap) {
+        wrap.querySelectorAll(".sp-btn").forEach(function (b, bi) {
+          b.classList.toggle("active", bi === idx);
+        });
+      }
+    }
+
+    function openSpreadZoom(vol) {
+      LB_ACTIVE_VOL = vol;
+      var idx = SPREAD_STATE[vol] || 0;
+      document.getElementById("lb-img").src = "/images/practicums/" + vol + "-slide-" + (idx + 1) + ".webp";
+      document.getElementById("lb-cap").textContent = SPREAD_LABELS[vol][idx];
+      document.getElementById("lb-modal").style.display = "flex";
+    }
+
+    function stepSpreadZoom(delta) {
+      var vol = LB_ACTIVE_VOL;
+      var next = ((SPREAD_STATE[vol] || 0) + delta + 5) % 5;
+      setSpread(vol, next);
+      openSpreadZoom(vol);
+    }
+
+    function closeSpreadZoom() {
+      document.getElementById("lb-modal").style.display = "none";
+    }
+
     // Live 1-click USD Stripe Checkout links (Apple Pay / Google Pay / Card -> instant Spark PDF fulfillment)
     var DP_DIRECT_CHECKOUT_URLS = {
       vol2_marriage_17: "https://buy.stripe.com/6oU28s5Ec9fY0NnfiP3Je0c",
@@ -360,19 +478,6 @@
       vol4_midlife_17: "https://buy.stripe.com/4gM6oIgiQ0Js0NndaH3Je0e",
       bundle_34: "https://buy.stripe.com/eVq4gA0jScsa9jT0nV3Je0f"
     };
-
-    function togglePeek(imgId, coverSrc, insideSrc, btn) {
-      var im = document.getElementById(imgId);
-      if (im.getAttribute("data-peek") === "1") {
-        im.src = coverSrc;
-        im.setAttribute("data-peek", "0");
-        btn.innerHTML = "Peek Inside Sample Page &rarr;";
-      } else {
-        im.src = insideSrc;
-        im.setAttribute("data-peek", "1");
-        btn.innerHTML = "&larr; Show Book Cover";
-      }
-    }
 
     function openCheckout(sku, title, price) {
       if (window.dpOpenPaddleCheckout && window.dpOpenPaddleCheckout(sku)) {
@@ -450,14 +555,24 @@
         .then(function () {
           btn.disabled = false;
           st.style.color = "#166534";
+          var instantBox =
+            '<div style="margin-top:8px;background:#F5EFE6;border:1px solid #D4C3A8;border-radius:11px;padding:12px 14px;color:#191817;">' +
+              '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.11em;text-transform:uppercase;color:#166534;margin-bottom:4px;">✓ Instant 3 A.M. Kit Unlocked Right Now</div>' +
+              '<audio controls preload="none" src="/downloads/audio/vol1-3am-nervous-system-exhale.mp3" style="width:100%;height:34px;margin:6px 0 9px;"></audio>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+                '<a href="/companion-vol1.html?welcome=1" style="background:#7c2d12;color:#fff;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.83rem;">📱 Open Phone Companion &rarr;</a>' +
+                '<a href="/downloads/Why-Your-Mind-Wont-Shut-Off-at-3AM-Book-and-Practicum.pdf" download style="color:#7c2d12;font-weight:700;font-size:0.83rem;">32-Page PDF &rarr;</a>' +
+              '</div>' +
+              '<div style="margin-top:8px;font-size:0.79rem;color:#57534e;">Also tap the 1-click confirmation button from <code>hello@deeperpsychology.com</code> in your inbox to keep permanent delivery.</div>' +
+            '</div>';
           st.innerHTML = sku === "free_vol1"
-            ? '<strong>Sent!</strong> Check your inbox for your confirmation email from <code>hello@deeperpsychology.com</code> (or <a href="/downloads/Why-Your-Mind-Wont-Shut-Off-at-3AM-Book-and-Practicum.pdf" target="_blank"><strong>open Volume I PDF directly here &rarr;</strong></a>).'
-            : '<strong>Reserved!</strong> Your <strong>' + price + '</strong> launch price is locked for <em>' + title + '</em>. Meanwhile, start tonight with complimentary Volume I: <a href="/downloads/Why-Your-Mind-Wont-Shut-Off-at-3AM-Book-and-Practicum.pdf" target="_blank"><strong>Open 32-Page 3 A.M. Practicum PDF &rarr;</strong></a>';
+            ? instantBox
+            : '<strong>Reserved!</strong> Your <strong>' + price + '</strong> launch price is locked for <em>' + title + '</em>.' + instantBox;
         })
         .catch(function () {
           btn.disabled = false;
           st.style.color = "#166534";
-          st.innerHTML = 'Instant access to complimentary Volume I: <a href="/downloads/Why-Your-Mind-Wont-Shut-Off-at-3AM-Book-and-Practicum.pdf" target="_blank"><strong>Open 32-Page 3 A.M. Practicum PDF &rarr;</strong></a>';
+          st.innerHTML = '<a href="/companion-vol1.html?welcome=1" style="display:inline-block;background:#7c2d12;color:#fff;padding:8px 15px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.85rem;margin-right:8px;">📱 Open Phone Companion &rarr;</a> <a href="/downloads/Why-Your-Mind-Wont-Shut-Off-at-3AM-Book-and-Practicum.pdf" target="_blank"><strong>Download 32-Page PDF &rarr;</strong></a>';
         });
       return false;
     }
