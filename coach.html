@@ -362,6 +362,15 @@
         </div>
       </form>
 
+      <!-- Direct $39 Monthly Coach Continuity Upgrade (revealed after 3rd free turn) -->
+      <div id="free-done-cta" style="display:none;background:linear-gradient(150deg,#1e293b 0%,#34261e 100%);color:#f8fafc;border:1.5px solid #e6be86;border-radius:12px;padding:14px 16px;margin-top:14px;">
+        <p style="margin:0 0 10px;font-size:0.88rem;color:#e6ddd0;line-height:1.52;">Keep this exact thread alive across evenings &mdash; your Monthly Coach remembers your story so you never have to re-explain from scratch, in 24/7 private text or live 2-way voice (with instant Off-the-Record control anytime).</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;">
+          <button type="button" onclick="buyCoachPlan('coach_monthly_39')" style="background:#e6be86;color:#1b140e;border:none;border-radius:999px;padding:10px 20px;font:inherit;font-size:0.89rem;font-weight:800;cursor:pointer;">Start Monthly Coach &mdash; $39 &rarr;</button>
+          <a href="#plans" style="font-size:0.84rem;font-weight:700;color:#f5d5a3;text-decoration:underline;">Compare $29 single 60-min session &darr;</a>
+        </div>
+      </div>
+
       <div style="margin-top:14px;padding-top:11px;border-top:1px solid #ece3d3;font-size:0.76rem;color:var(--muted);line-height:1.48;">
         <strong>Physical &amp; Emotional Safety First:</strong> Designed strictly for physically safe situations. If you are in acute crisis or danger, please pause and connect with real human support right away: call <a href="tel:911" style="font-weight:700;">911</a>, call or text <a href="tel:988" style="font-weight:700;">988</a> (US &amp; Canada Suicide &amp; Crisis Lifeline, 24/7), call <a href="tel:18007997233" style="font-weight:700;">1-800-799-7233</a> (National Domestic Violence Hotline), or visit <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.
       </div>
@@ -389,6 +398,16 @@
         <div class="sum-item">
           <div class="sum-kicker">4. Your 7-Day Micro-Step</div>
           <div id="sum-step" style="font-size:0.96rem;"></div>
+        </div>
+      </div>
+
+      <!-- Direct $39 Monthly Coach Continuity Upgrade -->
+      <div id="sum-coach-cta" style="background:linear-gradient(150deg,#1e293b 0%,#34261e 100%);color:#f8fafc;border:1.5px solid #e6be86;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 12px 30px rgba(25,20,16,0.16);">
+        <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.13em;text-transform:uppercase;color:#e6be86;margin-bottom:6px;">Continue Unhurried &middot; Story Continuity Memory</div>
+        <p style="margin:0 0 14px;font-size:0.95rem;color:#e6ddd0;line-height:1.58;">Keep this exact thread alive across evenings &mdash; your Monthly Coach remembers your story so you never have to re-explain from scratch, in 24/7 private text or live 2-way voice (with instant Off-the-Record control anytime).</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;">
+          <button type="button" onclick="buyCoachPlan('coach_monthly_39')" style="background:#e6be86;color:#1b140e;border:none;border-radius:999px;padding:12px 24px;font:inherit;font-size:0.94rem;font-weight:800;cursor:pointer;">Start Monthly Coach &mdash; $39 &rarr;</button>
+          <a href="#plans" style="font-size:0.88rem;font-weight:700;color:#f5d5a3;text-decoration:underline;">Compare $29 single 60-min session &darr;</a>
         </div>
       </div>
 
@@ -688,6 +707,8 @@
       document.getElementById("voice-dock").style.display = "block";
       document.getElementById("voice-upsell-pill").style.display = "none";
       document.getElementById("free-summary-sec").style.display = "none";
+      var fdc = document.getElementById("free-done-cta");
+      if (fdc) fdc.style.display = "none";
 
       document.getElementById("ps-plan-badge").textContent = st.short_label || "Active Coach Pass";
       document.getElementById("ps-code-lbl").textContent = st.pass_code + " · Valid thru " + st.expires_date;
@@ -878,6 +899,8 @@
     function revealFreeSummaryCard() {
       var sec = document.getElementById("free-summary-sec");
       sec.style.display = "block";
+      var doneCta = document.getElementById("free-done-cta");
+      if (doneCta) doneCta.style.display = "block";
       setTimeout(function(){ sec.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 250);
       if (latestSummaryCard) return;
 
@@ -1279,6 +1302,19 @@
           sg0.children[0].style.borderColor = "#7c2d12";
           sg0.children[0].style.background = "#fbf4ea";
           sg0.children[0].innerHTML = '<span style="display:block;font-size:0.7rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#7c2d12;margin-bottom:3px;">Matched to Your Quiz Result &rarr;</span>&ldquo;' + escHtml(quizStarterPrompt) + '&rdquo;';
+        }
+        var chatInp = document.getElementById("chat-input");
+        if (chatInp && !chatInp.value) {
+          chatInp.value = quizStarterPrompt;
+          chatInp.style.borderColor = "#7c2d12";
+          chatInp.style.background = "#fffdf9";
+        }
+        var firstBotPre = document.querySelector("#coach-thread .msg-row.bot .msg-bubble p");
+        if (firstBotPre) {
+          firstBotPre.innerHTML = (quizResultLabel
+            ? "Welcome. Your assessment result is ready right here &mdash; <strong>&ldquo;" + escHtml(quizResultLabel) + "&rdquo;</strong>. "
+            : "Welcome. ") +
+            "Your exact pattern is <strong>already pre-filled in the reflection box right below</strong> &mdash; edit any detail in your own words if you like, or simply tick the acknowledgement box and tap <strong>Reflect &rarr;</strong>.";
         }
       }
       if (activeTopic) {
