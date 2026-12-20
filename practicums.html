@@ -140,7 +140,7 @@
     <!-- COMPLETE 4-VOLUME BUNDLE -->
     <section class="bundle-hero" id="bundle">
       <div>
-        <span style="display:inline-block;background:#e6be86;color:#1d1510;font-size:0.72rem;font-weight:800;letter-spacing:0.13em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:12px;">Complete 4-Volume Library &middot; Save 60%</span>
+        <span style="display:inline-block;background:#e6be86;color:#1d1510;font-size:0.72rem;font-weight:800;letter-spacing:0.13em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:12px;">Complete 4-Volume Library &middot; Save 33%</span>
         <h2 style="font-size:clamp(1.55rem,2.8vw,2.05rem);margin:0 0 10px;color:#fffaf2;">The Complete Deeper Psychology Practicum Collection (Volumes I&ndash;IV)</h2>
         <p style="margin:0 0 14px;color:#e6ddd0;font-size:0.96rem;line-height:1.6;">
           All 4 interactive books &amp; guided 14-day practicums (<strong>164 pages</strong>, <strong>194 fillable fields</strong>, <strong>128 checkboxes</strong>, and <strong>56 calm word-for-word scripts</strong>) covering 3 A.M. mental loops, marriage polarity &amp; resentment, inherited family guilt, and midlife functional freeze.
@@ -148,8 +148,8 @@
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:16px;">
           <div>
             <span style="font-family:var(--serif);font-size:2rem;font-weight:700;color:#f5d5a3;">$34</span>
-            <span style="color:#b8ab9b;text-decoration:line-through;margin-left:8px;font-size:1.05rem;">$87</span>
-            <span style="display:inline-block;margin-left:10px;background:#e6be86;color:#1d1510;font-size:0.71rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;">Price returns to $87 after 14 days</span>
+            <span style="color:#b8ab9b;text-decoration:line-through;margin-left:8px;font-size:1.05rem;">$51</span>
+            <span style="display:inline-block;margin-left:10px;background:#e6be86;color:#1d1510;font-size:0.71rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;">vs. $51 for Vol II&ndash;IV bought separately (Vol I free)</span>
             <span style="display:block;font-size:0.78rem;color:#d6c8b6;">One-time reader price &middot; Instant digital tablet &amp; print edition</span>
           </div>
           <button type="button" class="btn-buy" style="background:#e6be86;color:#1b140e;" onclick="openCheckout('bundle_34', 'Complete 4-Volume Practicum Collection (164 Pages)', '$34')">Unlock All 4 Volumes &mdash; $34 &rarr;</button>
@@ -475,20 +475,20 @@
       document.getElementById("lb-modal").style.display = "none";
     }
 
-    // Live 1-click USD Stripe Checkout links (Apple Pay / Google Pay / Card -> instant Spark PDF fulfillment)
-    var DP_DIRECT_CHECKOUT_URLS = {
-      vol2_marriage_17: "https://buy.stripe.com/6oU28s5Ec9fY0NnfiP3Je0c",
-      vol3_family_17: "https://buy.stripe.com/9B600k8QogIq7bL4Eb3Je0d",
-      vol4_midlife_17: "https://buy.stripe.com/4gM6oIgiQ0Js0NndaH3Je0e",
-      bundle_34: "https://buy.stripe.com/eVq4gA0jScsa9jT0nV3Je0f"
-    };
+    // Paddle-only checkout since 20.12.2026 (Paddle.com = Merchant of Record). No other payment provider.
+    var DP_DIRECT_CHECKOUT_URLS = {};
+    var DP_CHECKOUT_ERR = "Secure checkout is loading. Please disable content blockers or try again in a moment. Questions: hello@deeperpsychology.com";
+
+    function showCheckoutError(msg) {
+      window.alert(msg || DP_CHECKOUT_ERR);
+    }
 
     function openCheckout(sku, title, price) {
-      if (window.dpOpenPaddleCheckout && window.dpOpenPaddleCheckout(sku)) {
+      if (window.dpOpenPaddleCheckout && window.dpOpenPaddleCheckout(sku, function () { showCheckoutError(DP_CHECKOUT_ERR); })) {
         return;
       }
-      if (DP_DIRECT_CHECKOUT_URLS[sku]) {
-        window.location.href = DP_DIRECT_CHECKOUT_URLS[sku];
+      if (sku !== "free_vol1") {
+        showCheckoutError(DP_CHECKOUT_ERR);
         return;
       }
       document.getElementById("co-sku").value = sku;
@@ -581,7 +581,7 @@
       return false;
     }
   </script>
-  <script defer src="/dp-paddle.js?v=2"></script>
+  <script defer src="/dp-paddle.js?v=3"></script>
   <script defer src="/dp-sensor.js"></script>
 </body>
 </html>

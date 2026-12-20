@@ -350,7 +350,7 @@
       <!-- Explicit Acknowledgement Checkbox (GDPR & EU AI Act Art. 50) -->
       <label class="consent-box" id="consent-wrap">
         <input type="checkbox" id="consent-cb" style="margin-top:3px;accent-color:#7c2d12;" />
-        <span>I understand this is an <strong>educational AI self-reflection tool</strong> built on Roman Omelko&rsquo;s behavioral framework (not licensed psychotherapy, medical advice, or crisis care) and consent to transmitting my text/voice to Deeper Psychology and xAI to generate responses. Please omit real surnames or sensitive IDs. (<a href="/privacy.html">Privacy Policy</a>)</span>
+        <span><strong>I am 18 or older.</strong> I understand this is an <strong>educational AI self-reflection tool</strong> built on Roman Omelko&rsquo;s behavioral framework (not licensed psychotherapy, medical advice, or crisis care). I <strong>explicitly consent</strong> to Deeper Psychology processing my reflections (text/voice), which may reveal information about my mental or emotional health (Art. 9(2)(a) GDPR), and to their transmission to xAI in the USA to generate responses, including the risks of a US transfer explained in the Privacy Policy (Art. 49(1)(a) GDPR). I can withdraw consent at any time. Please omit real surnames or sensitive IDs. (<a href="/privacy.html#ai-coach">Privacy Policy</a> &middot; <a href="/consumer-health-data.html">Consumer Health Data Policy</a>)</span>
       </label>
 
       <div id="err-banner" role="alert" style="display:none;margin-bottom:10px;padding:9px 13px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:0.86rem;"></div>
@@ -439,7 +439,7 @@
       <span class="eyebrow">Continue Unhurried &middot; Text, Live 2-Way Voice &amp; Optional Story Continuity</span>
       <h2 style="font-size:clamp(1.6rem,3vw,2.15rem);margin:12px 0 10px;">Choose How You Want Your Coach to Walk With You</h2>
       <p style="margin:0;max-width:760px;color:#3f3a35;font-size:0.99rem;">
-        A single therapy intake often costs $180&ndash;$250 and waits weeks for an appointment, while generic chatbots forget everything you said five minutes ago. Every paid Deeper Psychology pass gives you <strong>both silent 24/7 text and natural 2-way Live Voice Calls</strong> &mdash; plus a live switch on every session to decide whether your coach <strong>remembers your story</strong> or <strong>deletes everything off-the-record</strong>.
+        Generic chatbots forget everything you said five minutes ago. Every paid Deeper Psychology pass gives you <strong>both silent 24/7 text and natural 2-way Live Voice Calls</strong> &mdash; plus a live switch on every session to decide whether your coach <strong>remembers your story</strong> or <strong>deletes everything off-the-record</strong>.
       </p>
 
       <div class="plans-grid">
@@ -497,7 +497,7 @@
       </div>
 
       <p style="margin:16px 0 0;font-size:0.8rem;color:var(--muted);line-height:1.5;">
-        Instant digital activation via encrypted Apple Pay, Google Pay, or card. By starting a paid Coach Pass, you confirm you are 18+, understand this is an educational self-reflection tool (not licensed clinical psychotherapy), and request immediate digital access (<a href="/terms.html">Terms &amp; Cancellation Policy</a> &middot; <a href="/privacy.html">Privacy Policy</a>).
+        Payment is processed by <strong>Paddle.com as Merchant of Record</strong> (Paddle is the seller and calculates and collects any applicable sales tax or VAT). <strong>The Monthly plan renews automatically at $39/month until cancelled &mdash; cancel anytime online</strong> via the &ldquo;Manage subscription&rdquo; link in your Paddle receipt or at paddle.net; access continues to the end of the paid period. The 60-Minute Pass ($29) is a one-time charge. For adults 18+ only. By starting a paid Coach Pass, you understand this is an educational self-reflection tool (not licensed clinical psychotherapy) and request immediate digital access (<a href="/terms.html">Terms &amp; Cancellation</a> &middot; <a href="/privacy.html">Privacy</a>).
       </p>
     </section>
   </main>
@@ -533,19 +533,14 @@
       <a href="/about.html">About</a>
       <a href="/terms.html">Terms &amp; Refunds</a>
       <a href="/privacy.html">Privacy</a>
+      <a href="/consumer-health-data.html">Consumer Health Data Privacy</a>
       <a href="/impressum.html">Legal Notice</a>
+      <a href="/contact.html">Contact</a>
     </div>
   </footer>
 
   <script>
-    var DP_STRIPE_URLS = {
-      vol2_marriage_17: "https://buy.stripe.com/6oU28s5Ec9fY0NnfiP3Je0c",
-      vol3_family_17: "https://buy.stripe.com/9B600k8QogIq7bL4Eb3Je0d",
-      vol4_midlife_17: "https://buy.stripe.com/4gM6oIgiQ0Js0NndaH3Je0e",
-      bundle_34: "https://buy.stripe.com/eVq4gA0jScsa9jT0nV3Je0f",
-      coach_60m_29: "https://buy.stripe.com/4gM4gA7MkeAidA93A73Je0g",
-      coach_monthly_39: "https://buy.stripe.com/00w6oI5EccsaeEd6Mj3Je0h"
-    };
+    var DP_STRIPE_URLS = {};
 
     var STARTERS = [
       "My marriage feels polite, quiet, and lonely lately — almost like roommates managing a house, and I feel quiet resentment building up.",
@@ -560,7 +555,7 @@
     var quizResultLabel = (urlQs.get("qres") || "").trim().slice(0, 180);
     var quizStarterPrompt = (urlQs.get("qprompt") || "").trim().slice(0, 520);
     var PASS_STORAGE_KEY = "dp_coach_pass";
-    var CONSENT_STORAGE_KEY = "dp_coach_consent_v1";
+    var CONSENT_STORAGE_KEY = "dp_coach_consent_v2";
     function readStoredPass() {
       try { return (window.localStorage.getItem(PASS_STORAGE_KEY) || "").trim().toUpperCase(); } catch (e) { return ""; }
     }
@@ -639,9 +634,17 @@
       return true;
     }
 
+    function showCheckoutErr() {
+      var msg = "Secure checkout is loading. Please disable content blockers or try again in a moment.";
+      showErr(msg);
+      var el = document.getElementById("err-banner");
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
     function buyCoachPlan(sku) {
-      if (window.dpOpenPaddleCheckout && window.dpOpenPaddleCheckout(sku)) return;
-      if (DP_STRIPE_URLS[sku]) window.location.href = DP_STRIPE_URLS[sku];
+      // Paddle-only checkout since 20.12.2026 (Paddle.com = Merchant of Record).
+      if (window.dpOpenPaddleCheckout && window.dpOpenPaddleCheckout(sku, showCheckoutErr)) return;
+      showCheckoutErr();
     }
 
     function togglePassDrawer() {
@@ -1361,7 +1364,7 @@
       }
     })();
   </script>
-  <script defer src="/dp-paddle.js?v=2"></script>
+  <script defer src="/dp-paddle.js?v=3"></script>
   <script defer src="/dp-sensor.js"></script>
 </body>
 </html>

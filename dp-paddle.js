@@ -1,6 +1,7 @@
 /* Deeper Psychology — Paddle Billing v2 Merchant-of-Record Bridge
- * Default active provider: "paddle" (Merchant of Record — US Sales Tax / EU VAT handled automatically).
- * Supports ?_ptxn=... Default Payment Link transactions & ?pay=stripe fallback override.
+ * Paddle-only MoR since 20.12.2026: Paddle.com is the sole Merchant of Record for all paid products
+ * (US Sales Tax / EU VAT handled by Paddle). No alternative payment provider, no ?pay= override.
+ * Supports ?_ptxn=... Default Payment Link transactions. If paddle.js cannot load, onFail(msg) is called.
  */
 (function () {
   window.DP_CHECKOUT_PROVIDER = "paddle";
@@ -15,15 +16,30 @@
 };
   var paddleReady = false;
   var loadingCallbacks = [];
+  var failCallbacks = [];
+  var FAIL_MSG = "Secure checkout is loading. Please disable content blockers or try again in a moment.";
+  window.DP_CHECKOUT_FAIL_MSG = FAIL_MSG;
 
-  function ensurePaddle(cb) {
+  function failAll() {
+    var f = failCallbacks.slice();
+    loadingCallbacks = [];
+    failCallbacks = [];
+    f.forEach(function (fn) { try { fn(FAIL_MSG); } catch (e) {} });
+  }
+
+  function ensurePaddle(cb, onFail) {
     if (paddleReady && window.Paddle) { cb(); return; }
     loadingCallbacks.push(cb);
+    if (onFail) failCallbacks.push(onFail);
     if (loadingCallbacks.length > 1) return;
+    var timer = setTimeout(function () { if (!paddleReady) failAll(); }, 15000);
     var s = document.createElement("script");
     s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
     s.async = true;
+    s.onerror = function () { clearTimeout(timer); if (s.parentNode) s.parentNode.removeChild(s); failAll(); };
     s.onload = function () {
+      clearTimeout(timer);
+      if (!window.Paddle) { failAll(); return; }
       window.Paddle.Initialize({
         token: CLIENT_TOKEN,
         checkout: { settings: { displayMode: "overlay", theme: "light", locale: "en" } },
@@ -36,27 +52,28 @@
       paddleReady = true;
       var q = loadingCallbacks.slice();
       loadingCallbacks = [];
+      failCallbacks = [];
       q.forEach(function (fn) { fn(); });
     };
     document.head.appendChild(s);
   }
 
-  window.dpOpenPaddleCheckout = function (sku) {
-    var qs = new URLSearchParams(window.location.search || "");
-    if (qs.get("pay") === "stripe") return false;
-    var usePaddle = (window.DP_CHECKOUT_PROVIDER === "paddle") || (qs.get("pay") === "paddle");
-    if (!usePaddle || !PADDLE_PRICES[sku]) return false;
+  window.dpOpenPaddleCheckout = function (sku, onFail) {
+    if (!PADDLE_PRICES[sku]) return false;
+    var fail = onFail || function (msg) { window.alert(msg); };
     ensurePaddle(function () {
-      window.Paddle.Checkout.open({
-        items: [{ priceId: PADDLE_PRICES[sku], quantity: 1 }],
-        customData: { sku: sku }
-      });
-    });
+      try {
+        window.Paddle.Checkout.open({
+          items: [{ priceId: PADDLE_PRICES[sku], quantity: 1 }],
+          customData: { sku: sku }
+        });
+      } catch (e) { fail(FAIL_MSG); }
+    }, fail);
     return true;
   };
 
   var initQs = new URLSearchParams(window.location.search || "");
-  if (initQs.get("_ptxn") || initQs.get("pay") === "paddle" || window.DP_CHECKOUT_PROVIDER === "paddle") {
+  if (initQs.get("_ptxn") || window.DP_CHECKOUT_PROVIDER === "paddle") {
     ensurePaddle(function () {});
   }
 })();
