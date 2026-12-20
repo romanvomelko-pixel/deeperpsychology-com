@@ -132,7 +132,7 @@
       fetch("/dp_telemetry.json?t=" + Date.now(), { cache: "no-store" })
         .then(function (r) { return r.json(); })
         .then(function (cfg) {
-          var ep = (cfg && cfg.endpoint ? String(cfg.endpoint) : "").replace(/\/collect\/?$/, "/contact");
+          var ep = (cfg && cfg.endpoint ? String(cfg.endpoint) : "").replace(/collect\/?$/, "contact");
           if (!ep) throw new Error("no_ep");
           return fetch(ep, {
             method: "POST",

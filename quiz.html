@@ -720,7 +720,7 @@
       fetch("/dp_telemetry.json?t=" + Date.now(), { cache: "no-store" })
         .then(function (r) { return r.json(); })
         .then(function (cfg) {
-          var ep = (cfg && cfg.endpoint ? String(cfg.endpoint) : "").replace(/\/collect\/?$/, "/subscribe");
+          var ep = (cfg && cfg.endpoint ? String(cfg.endpoint) : "").replace(/collect\/?$/, "subscribe");
           if (!ep) throw new Error("no_ep");
           return fetch(ep, {
             method: "POST",
@@ -744,7 +744,7 @@
               '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.11em;text-transform:uppercase;color:#166534;margin-bottom:4px;">✓ Instant 3 A.M. Phone Kit Unlocked Right Now</div>' +
               '<audio controls preload="none" src="/downloads/audio/vol1-3am-nervous-system-exhale.mp3" style="width:100%;height:34px;margin:6px 0 9px;"></audio>' +
               '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
-                '<a href="/companion-vol1.html?welcome=1" style="background:#7c2d12;color:#fff;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.83rem;">📱 Open Interactive Phone Companion &rarr;</a>' +
+                '<a rel="nofollow" href="' + "/" + 'companion-vol1.html?welcome=1" style="background:#7c2d12;color:#fff;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.83rem;">📱 Open Interactive Phone Companion &rarr;</a>' +
                 '<a href="/downloads/phone-cards/Vol1-3AM-Bedside-SOS-Card.png" download style="background:#F5EFE6;color:#191817;border:1px solid #D4C3A8;padding:7px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.81rem;">⬇ Save 9:16 SOS Card</a>' +
                 (d && d.already_active ? '<a href="/downloads/Why-Your-Mind-Wont-Shut-Off-at-3AM-Book-and-Practicum.pdf" download style="color:#7c2d12;font-weight:700;font-size:0.83rem;">32-Page PDF &rarr;</a>' : '') +
               '</div>' +
@@ -754,7 +754,7 @@
         .catch(function () {
           btn.disabled = false;
           msg.style.color = "#166534";
-          msg.innerHTML = 'Instant access unlocked: <a href="/companion-vol1.html?welcome=1" style="font-weight:700;color:#7c2d12;margin-right:10px;">📱 Open Phone Companion &rarr;</a> <a href="/downloads/Why-Your-Mind-Wont-Shut-Off-at-3AM-Book-and-Practicum.pdf" target="_blank"><strong>Download 32-Page PDF &rarr;</strong></a>';
+          msg.innerHTML = 'Instant access unlocked: <a rel="nofollow" href="' + "/" + 'companion-vol1.html?welcome=1" style="font-weight:700;color:#7c2d12;margin-right:10px;">📱 Open Phone Companion &rarr;</a> <a href="/downloads/Why-Your-Mind-Wont-Shut-Off-at-3AM-Book-and-Practicum.pdf" target="_blank"><strong>Download 32-Page PDF &rarr;</strong></a>';
         });
       return false;
     }

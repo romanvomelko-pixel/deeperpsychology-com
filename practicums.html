@@ -527,9 +527,9 @@
       fetch("/dp_telemetry.json?t=" + Date.now(), { cache: "no-store" })
         .then(function (r) { return r.json(); })
         .then(function (cfg) {
-          var baseEp = (cfg && cfg.endpoint ? String(cfg.endpoint) : "").replace(/\/collect\/?$/, "");
+          var baseEp = (cfg && cfg.endpoint ? String(cfg.endpoint) : "").replace(/collect\/?$/, "");
           if (!baseEp) throw new Error("no_ep");
-          var p1 = fetch(baseEp + "/subscribe", {
+          var p1 = fetch(baseEp + "subscribe", {
             method: "POST",
             mode: "cors",
             headers: { "Content-Type": "application/json" },
@@ -542,7 +542,7 @@
             })
           });
           if (sku !== "free_vol1") {
-            fetch(baseEp + "/contact", {
+            fetch(baseEp + "contact", {
               method: "POST",
               mode: "cors",
               headers: { "Content-Type": "application/json" },
@@ -564,7 +564,7 @@
               '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.11em;text-transform:uppercase;color:#166534;margin-bottom:4px;">✓ Instant 3 A.M. Kit Unlocked Right Now</div>' +
               '<audio controls preload="none" src="/downloads/audio/vol1-3am-nervous-system-exhale.mp3" style="width:100%;height:34px;margin:6px 0 9px;"></audio>' +
               '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
-                '<a href="/companion-vol1.html?welcome=1" style="background:#7c2d12;color:#fff;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.83rem;">📱 Open Phone Companion &rarr;</a>' +
+                '<a rel="nofollow" href="' + "/" + 'companion-vol1.html?welcome=1" style="background:#7c2d12;color:#fff;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.83rem;">📱 Open Phone Companion &rarr;</a>' +
                 '<a href="/downloads/Why-Your-Mind-Wont-Shut-Off-at-3AM-Book-and-Practicum.pdf" download style="color:#7c2d12;font-weight:700;font-size:0.83rem;">32-Page PDF &rarr;</a>' +
               '</div>' +
               '<div style="margin-top:8px;font-size:0.79rem;color:#57534e;">Also tap the 1-click confirmation button from <code>hello@deeperpsychology.com</code> in your inbox to keep permanent delivery.</div>' +
@@ -576,7 +576,7 @@
         .catch(function () {
           btn.disabled = false;
           st.style.color = "#166534";
-          st.innerHTML = '<a href="/companion-vol1.html?welcome=1" style="display:inline-block;background:#7c2d12;color:#fff;padding:8px 15px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.85rem;margin-right:8px;">📱 Open Phone Companion &rarr;</a> <a href="/downloads/Why-Your-Mind-Wont-Shut-Off-at-3AM-Book-and-Practicum.pdf" target="_blank"><strong>Download 32-Page PDF &rarr;</strong></a>';
+          st.innerHTML = '<a rel="nofollow" href="' + "/" + 'companion-vol1.html?welcome=1" style="display:inline-block;background:#7c2d12;color:#fff;padding:8px 15px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.85rem;margin-right:8px;">📱 Open Phone Companion &rarr;</a> <a href="/downloads/Why-Your-Mind-Wont-Shut-Off-at-3AM-Book-and-Practicum.pdf" target="_blank"><strong>Download 32-Page PDF &rarr;</strong></a>';
         });
       return false;
     }

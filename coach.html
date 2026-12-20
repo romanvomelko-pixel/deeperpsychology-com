@@ -549,7 +549,7 @@
       "Everything in my life looks fine on paper, yet inside I feel emotionally flat, numb, and exhausted from holding my role together."
     ];
 
-    var coachApiBase = "https://t.deeperpsychology.com/coach";
+    var coachApiBase = "https://t.deeperpsychology.com/coach/";
     var urlQs = new URLSearchParams(window.location.search || "");
     var activeTopic = (urlQs.get("topic") || urlQs.get("slug") || "").trim();
     var quizResultLabel = (urlQs.get("qres") || "").trim().slice(0, 180);
@@ -663,7 +663,7 @@
       var m = document.getElementById("pass-bar-msg");
       if (!em || em.indexOf("@") === -1) return;
       m.style.color = "#57534e"; m.textContent = "Checking…";
-      fetch(coachApiBase + "/pass-lookup", {
+      fetch(coachApiBase + "pass-lookup", {
         method: "POST", mode: "cors", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: em })
       }).then(function(r){ return r.json(); }).then(function(d){
@@ -675,7 +675,7 @@
     function loadCoachPass(code, showFeedback) {
       var msgEl = document.getElementById("pass-bar-msg");
       if (showFeedback && msgEl) { msgEl.style.color = "#57534e"; msgEl.textContent = "Verifying…"; }
-      fetch(coachApiBase + "/pass-status?pass=" + encodeURIComponent(code), { mode: "cors" })
+      fetch(coachApiBase + "pass-status?pass=" + encodeURIComponent(code), { mode: "cors" })
         .then(function(r){ return r.json(); })
         .then(function(d){
           if (!d || !d.ok) {
@@ -735,7 +735,7 @@
 
     function switchMemoryMode(mode) {
       if (!activePassCode) return;
-      fetch(coachApiBase + "/pass-memory", {
+      fetch(coachApiBase + "pass-memory", {
         method: "POST", mode: "cors", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ pass_code: activePassCode, action: "set_mode", memory_mode: mode })
       }).then(function(r){ return r.json(); }).then(function(d){
@@ -753,7 +753,7 @@
 
     function eraseAllMemoryNow() {
       if (!activePassCode) return;
-      fetch(coachApiBase + "/pass-memory", {
+      fetch(coachApiBase + "pass-memory", {
         method: "POST", mode: "cors", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ pass_code: activePassCode, action: "erase_all" })
       }).then(function(r){ return r.json(); }).then(function(d){
@@ -774,7 +774,7 @@
       btn.disabled = true;
       btn.textContent = isRem ? "Saving to Story…" : "Wiping…";
 
-      fetch(coachApiBase + "/pass-memory", {
+      fetch(coachApiBase + "pass-memory", {
         method: "POST", mode: "cors", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           pass_code: activePassCode,
@@ -854,7 +854,7 @@
       appendThreadBubble("user", msg);
       var waitBub = appendThreadBubble("bot", "Unpacking the structural root…");
 
-      fetch(coachApiBase + "/chat", {
+      fetch(coachApiBase + "chat", {
         method: "POST", mode: "cors", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: msg,
@@ -907,7 +907,7 @@
       setTimeout(function(){ sec.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 250);
       if (latestSummaryCard) return;
 
-      fetch(coachApiBase + "/free-summary", {
+      fetch(coachApiBase + "free-summary", {
         method: "POST", mode: "cors", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ history: textHistory, topic: activeTopic })
       }).then(function(r){ return r.json(); }).then(function(d){
@@ -939,7 +939,7 @@
       var msg = document.getElementById("sum-email-msg");
       if (!em) return false;
       btn.disabled = true; msg.style.color = "#57534e"; msg.textContent = "Sending your card & free 32-page book…";
-      fetch(coachApiBase + "/free-summary", {
+      fetch(coachApiBase + "free-summary", {
         method: "POST", mode: "cors", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ history: textHistory, topic: activeTopic, email: em, card: latestSummaryCard })
       }).then(function(r){ return r.json(); }).then(function(d){
@@ -1023,7 +1023,7 @@
       if (!activePassCode) return;
       if (!opts.endCall && !opts.aborted && !opts.initial && secToBill <= 0) return;
       var cid = opts.callId || activeCallId || "";
-      fetch(coachApiBase + "/voice-heartbeat", {
+      fetch(coachApiBase + "voice-heartbeat", {
         method: "POST",
         mode: "cors",
         keepalive: !!(opts.endCall || opts.aborted || opts.keepalive),
@@ -1094,7 +1094,7 @@
         }
         if (myGen !== callGen || userEndedCall) return;
 
-        var resp = await fetch(coachApiBase + "/voice-session", {
+        var resp = await fetch(coachApiBase + "voice-session", {
           method: "POST", mode: "cors", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ pass_code: activePassCode, topic: activeTopic, turn_log: voiceTurnLog.slice(-10) })
         });
@@ -1214,7 +1214,7 @@
     }
 
     function refreshVoiceRag(utterance, socket) {
-      fetch(coachApiBase + "/voice-rag", {
+      fetch(coachApiBase + "voice-rag", {
         method: "POST", mode: "cors", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ pass_code: activePassCode, call_id: activeCallId, topic: activeTopic, utterance: utterance, turn_log: voiceTurnLog.slice(-10) })
       }).then(function(r){ return r.json(); }).then(function(d){
@@ -1268,7 +1268,7 @@
 
       // Auto-save voice transcript to Story Vault when 'Remember My Story' is active!
       if (hadTurns && activePassCode && activePassObj && activePassObj.memory_mode === "remember") {
-        fetch(coachApiBase + "/pass-memory", {
+        fetch(coachApiBase + "pass-memory", {
           method: "POST", mode: "cors", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ pass_code: activePassCode, action: "save_conversation", transcript: voiceTurnLog.slice() })
         }).then(function(r){ return r.json(); }).then(function(d){
@@ -1321,7 +1321,7 @@
         }
       }
       if (activeTopic) {
-        fetch(coachApiBase + "/opener?topic=" + encodeURIComponent(activeTopic), { mode: "cors" })
+        fetch(coachApiBase + "opener?topic=" + encodeURIComponent(activeTopic), { mode: "cors" })
           .then(function(r){ return r.json(); })
           .then(function(d){
             if (d && d.article_title) {

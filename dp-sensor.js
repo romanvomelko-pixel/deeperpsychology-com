@@ -187,7 +187,7 @@
         ((qsp.get("utm_source") || "").toLowerCase().indexOf("instagram") !== -1 ||
          (document.referrer || "").toLowerCase().indexOf("instagram.com") !== -1);
       if (isIgBio && endpointUrl && !optOut) {
-        var igFeedUrl = endpointUrl.replace(/\/collect\/?$/, "/ig-featured");
+        var igFeedUrl = endpointUrl.replace(/collect\/?$/, "ig-featured");
         fetch(igFeedUrl, { mode: "cors" })
           .then(function (r) { return r.json(); })
           .then(function (d) {
@@ -321,7 +321,7 @@
     }
 
     function submitTo(epBase) {
-      var subUrl = String(epBase || "").replace(/\/collect\/?$/, "/subscribe");
+      var subUrl = String(epBase || "").replace(/collect\/?$/, "subscribe");
       if (!subUrl) throw new Error("no_ep");
       var utmSrc = "";
       try { utmSrc = (new URLSearchParams(window.location.search || "").get("utm_source") || ""); } catch (e) {}
@@ -356,7 +356,7 @@
             '<p style="margin:0 0 10px;font-size:0.89rem;line-height:1.5;color:#3d3732;">Start immediately on your phone below — and tap the 1-click confirmation button we just sent from <code>hello@deeperpsychology.com</code> to keep your permanent 32-page iPad/Print PDF in your inbox:</p>' +
             '<audio controls preload="none" src="/downloads/audio/vol1-3am-nervous-system-exhale.mp3" style="width:100%;height:36px;margin-bottom:10px;"></audio>' +
             '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
-              '<a href="/companion-vol1.html?welcome=1" style="background:#7c2d12;color:#fff;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.85rem;display:inline-block;">📱 Open Interactive Phone Companion &rarr;</a>' +
+              '<a rel="nofollow" href="' + "/" + 'companion-vol1.html?welcome=1" style="background:#7c2d12;color:#fff;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.85rem;display:inline-block;">📱 Open Interactive Phone Companion &rarr;</a>' +
               '<a href="/downloads/phone-cards/Vol1-3AM-Bedside-SOS-Card.png" download style="background:#F5EFE6;color:#191817;border:1px solid #D4C3A8;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.83rem;display:inline-block;">⬇ Save 9:16 Phone SOS Card</a>' +
               (!res || !res.pending ? '<a href="' + dl + '" download style="color:#7c2d12;font-weight:700;font-size:0.84rem;text-decoration:underline;">Download 32-Page PDF &rarr;</a>' : '') +
             '</div>' +
@@ -375,7 +375,7 @@
           msgBox.innerHTML =
             '<div style="margin-top:10px;background:#FFFDF9;border:1.5px solid #D4C3A8;border-radius:12px;padding:13px 15px;color:#191817;">' +
               '<strong>Your complimentary 3 A.M. Phone Edition &amp; 32-Page PDF are unlocked:</strong><br>' +
-              '<a href="/companion-vol1.html?welcome=1" style="display:inline-block;margin:8px 8px 0 0;background:#7c2d12;color:#fff;padding:8px 15px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.84rem;">📱 Open Phone Companion + 3-Min Audio &rarr;</a>' +
+              '<a rel="nofollow" href="' + "/" + 'companion-vol1.html?welcome=1" style="display:inline-block;margin:8px 8px 0 0;background:#7c2d12;color:#fff;padding:8px 15px;border-radius:999px;text-decoration:none;font-weight:700;font-size:0.84rem;">📱 Open Phone Companion + 3-Min Audio &rarr;</a>' +
               '<a href="/downloads/Why-Your-Mind-Wont-Shut-Off-at-3AM-Book-and-Practicum.pdf" download style="font-weight:700;color:#7c2d12;font-size:0.85rem;">Download 32-Page PDF &rarr;</a>' +
             '</div>';
         }
