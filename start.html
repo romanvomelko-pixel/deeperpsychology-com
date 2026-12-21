@@ -454,6 +454,10 @@
     };
 
     var currentRoom = 1;
+    var urlParams = new URLSearchParams(window.location.search || "");
+    var entrySrc = (urlParams.get("src") || "").toLowerCase() === "qpn" ? "qpn" : "dp";
+    var utmPrefix = entrySrc === "qpn" ? "threads_qpn_room_" : "threads_start_room_";
+    var utmCampaign = entrySrc === "qpn" ? "qpn_threads_4rooms_v1" : "threads_4rooms_v1";
 
     function openRoom(num) {
       var r = ROOMS[num];
@@ -478,14 +482,15 @@
         "/coach.html?topic=" + encodeURIComponent(r.topic) +
         "&qres=" + encodeURIComponent(r.kicker) +
         "&qprompt=" + encodeURIComponent(r.prompt) +
-        "&utm_source=threads_start_room_" + num;
+        "&utm_source=" + utmPrefix + num;
       document.getElementById("m-coach-link").href = coachHref;
       document.getElementById("m-workbook-line").innerHTML = r.workbookHtml;
 
       var panel = document.getElementById("mirror-panel");
       panel.style.display = "block";
       try {
-        window.history.replaceState(null, "", "#room-" + num);
+        var qs = window.location.search || "";
+        window.history.replaceState(null, "", qs + "#room-" + num);
       } catch (e) {}
       setTimeout(function () {
         panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -513,6 +518,7 @@
           '<div style="margin-top:7px;font-size:0.77rem;color:#5c564f;">Check your inbox for the confirmation email from <code>hello@deeperpsychology.com</code> so you always have it at 3:11.</div>' +
         '</div>';
 
+      var srcPath = entrySrc === "qpn" ? "/start.html?src=qpn" : "/start.html";
       fetch("/dp_telemetry.json?t=" + Date.now(), { cache: "no-store" })
         .then(function (r) { return r.json(); })
         .then(function (cfg) {
@@ -525,9 +531,11 @@
             body: JSON.stringify({
               email: em,
               consent: true,
-              source_path: "/start.html",
-              path: "/start.html#room-" + currentRoom,
-              utm_source: "threads_start_room_" + currentRoom
+              source_path: srcPath,
+              path: srcPath + "#room-" + currentRoom,
+              utm_source: utmPrefix + currentRoom,
+              utm_medium: "social",
+              utm_campaign: utmCampaign
             })
           });
         })
