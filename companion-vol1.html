@@ -108,7 +108,6 @@
               </ul>
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
                 <a href="/practicums.html?utm_source=vol1_companion" class="q-btn" style="background:#E6BE86;color:#1D1510;padding:11px 20px;font-size:0.9rem;">Explore Volumes II–IV ($17) or Complete Bundle ($34) &rarr;</a>
-                <a href="/coach.html?utm_source=vol1_companion" class="q-btn alt" style="padding:11px 18px;font-size:0.88rem;">Try 3 Free AI Coach Reflections &rarr;</a>
               </div>
             </section>
   </main>
@@ -180,14 +179,14 @@
           '<div class="box-new"><strong style="display:block;font-size:0.74rem;letter-spacing:0.08em;color:#1F513B;text-transform:uppercase;margin-bottom:3px;">New Quiet Dignity</strong>' + esc(nm[1]) + '</div></div>' : '') +
           qHtml +
           (p.micro_action ? '<label class="chk-wrap"><input type="checkbox" ' + ckChecked + ' onchange="setVal(\'' + ckKey + '\', this.checked ? \'1\' : \'0\')" /><span>' + esc(p.micro_action) + '</span></label>' : '') +
-          '<div class="save-pill"><span>✓ Auto-saved on your phone</span><a href="/coach.html?topic=' + encodeURIComponent(BOOK.coach_topic) + '&utm_source=phone_companion" style="color:var(--pri);font-weight:700;text-decoration:underline;">Unpack with AI Coach &rarr;</a></div>' +
+          '<div class="save-pill"><span>✓ Auto-saved on your phone</span></div>' +
           '</article>';
       });
       document.getElementById("pane-practice").innerHTML = prHtml;
 
       // 2. Scripts
       var scHtml = '<div class="card" style="background:#F5EFE6;"><div class="sec-lbl">Word-for-Word Daylight Phrasing</div>' +
-        '<p style="margin:0;font-size:0.93rem;">Tap <strong>Copy Phrase</strong> to save any line, or tap <strong>Rehearse Live with AI Coach</strong> to practice how the conversation will feel before you have it in real life.</p></div>';
+        '<p style="margin:0;font-size:0.93rem;">Tap <strong>Copy Phrase</strong> to save any line.</p></div>';
       BOOK.scripts.forEach(function (s, i) {
         scHtml += '<article class="card">' +
           '<div class="sec-lbl">' + (i + 1) + ' &middot; ' + esc(s.situation) + '</div>' +
@@ -196,7 +195,6 @@
           (s.why ? '<p style="font-size:0.89rem;color:var(--muted);margin-bottom:10px;"><strong>Why it holds:</strong> ' + esc(s.why) + '</p>' : '') +
           '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
           '<button type="button" class="q-btn" style="border:1.5px solid var(--line);" onclick="copyText(this, ' + JSON.stringify(s.say_calmly) + ')">📋 Copy Phrase</button>' +
-          '<a class="coach-btn" href="/coach.html?topic=' + encodeURIComponent(BOOK.coach_topic) + '&utm_source=script_rehearsal">🎙 Rehearse Live with AI Coach &rarr;</a>' +
           '</div></article>';
       });
       document.getElementById("pane-scripts").innerHTML = scHtml;

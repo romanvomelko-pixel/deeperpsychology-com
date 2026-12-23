@@ -374,7 +374,7 @@
 
       <div class="next-quiet">
         <div>
-          If you want the longer private version of this room, <a id="m-coach-link" href="/coach.html">one question is enough &rarr;</a>
+          
         </div>
         <div id="m-workbook-line"></div>
       </div>
@@ -478,12 +478,6 @@
       document.getElementById("m-body").innerHTML = html;
       document.getElementById("m-pocket").textContent = r.pocket;
 
-      var coachHref =
-        "/coach.html?topic=" + encodeURIComponent(r.topic) +
-        "&qres=" + encodeURIComponent(r.kicker) +
-        "&qprompt=" + encodeURIComponent(r.prompt) +
-        "&utm_source=" + utmPrefix + num;
-      document.getElementById("m-coach-link").href = coachHref;
       document.getElementById("m-workbook-line").innerHTML = r.workbookHtml;
 
       var panel = document.getElementById("mirror-panel");

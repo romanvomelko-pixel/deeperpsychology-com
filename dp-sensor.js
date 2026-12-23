@@ -1,3 +1,37 @@
+/* COACH PAUSED 2026-12-23 (begin): hides every entrance to the AI coach on pages whose HTML is not edited. Delete this block to bring it back. */
+(function () {
+  "use strict";
+  try {
+    if (/^\/(coach|terms|privacy|consumer-health-data)\.html$/.test(window.location.pathname)) return;
+    var css = document.createElement("style");
+    css.id = "dp-coach-paused";
+    css.textContent = 'a[href*="/coach.html"],.coach-bridge{display:none!important}';
+    document.head.appendChild(css);
+    var SUB = [
+      ["PRIVATE AI COACH, ", ""],
+      ["Start 3 free private root-cause reflections right in your browser (silent text or live 2-way voice), take", "Take"],
+      [" Passes your result straight into 3 free private AI Coach reflections.", ""]
+    ];
+    var clean = function () {
+      var links = document.querySelectorAll('a[href*="/coach.html"]');
+      for (var i = 0; i < links.length; i++) {
+        var prev = links[i].previousSibling;
+        if (prev && prev.nodeType === 3 && /\u00b7\s*$/.test(prev.nodeValue)) prev.nodeValue = prev.nodeValue.replace(/\s*\u00b7\s*$/, "");
+        links[i].parentNode.removeChild(links[i]);
+      }
+      var els = document.querySelectorAll("#dp-reader-next-step div, #dp-reader-next-step p, aside p, main p, p.lead");
+      for (var j = 0; j < els.length; j++) {
+        if (els[j].children.length === 1 && /Open Private Reflection With This Pattern in Coach/.test(els[j].textContent) && els[j].textContent.length < 400) { els[j].style.display = "none"; continue; }
+        if (els[j].children.length) continue;
+        var t = els[j].textContent, n = t;
+        for (var k = 0; k < SUB.length; k++) n = n.replace(SUB[k][0], SUB[k][1]);
+        if (n !== t) els[j].textContent = n;
+      }
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", clean); else clean();
+  } catch (e) {}
+})();
+/* COACH PAUSED (end) */
 /* Deeper Psychology — privacy-friendly reading statistics.
    No cookies, no localStorage/sessionStorage, no fingerprinting, nothing stored on the reader's device.
    See https://deeperpsychology.com/privacy.html (section 3). */
@@ -226,7 +260,6 @@
         /bot|crawl|spider|slurp|googleother|bingpreview|pinterest|facebookexternalhit|gptbot|oai-searchbot|claudebot|perplexitybot/i.test(ua);
       if (!isBot && artPath.indexOf("/articles/") === 0) {
         var slugSeg = artPath.replace(/^\/articles\//, "").replace(/\/.*$/, "").replace(/\.html$/, "");
-        var coachHref = "/coach.html" + (slugSeg ? ("?topic=" + encodeURIComponent(slugSeg) + "&utm_source=article_bridge") : "?utm_source=article_bridge");
         var PILLAR_QUIZ_LABELS = {
           "marriage-intimacy-and-resentment": "Free 60-Sec Marriage & Resentment Quiz",
           "boundaries-and-good-girl-conditioning": "Free 60-Sec Boundaries & Guilt Quiz",
@@ -264,11 +297,10 @@
             nextCard.style.cssText =
               "background:#F5EFE6;border:1.5px solid #DCCBB2;border-radius:14px;padding:22px 24px;margin:26px 0;";
             nextCard.innerHTML =
-              '<div style="font:800 0.73rem/1.4 -apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7C2D12;margin-bottom:6px;">NEXT STEP &middot; PRIVATE AI COACH, 60-SEC QUIZ &amp; PRACTICUMS</div>' +
+              '<div style="font:800 0.73rem/1.4 -apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7C2D12;margin-bottom:6px;">NEXT STEP &middot; 60-SEC QUIZ &amp; PRACTICUMS</div>' +
               '<h2 style="font-family:Georgia,\'Iowan Old Style\',\'Palatino Linotype\',Palatino,serif;font-size:1.38rem;line-height:1.25;margin:0 0 8px;color:#191817;">Want to unpack how this exact pattern operates in your own life right now?</h2>' +
-              '<p style="margin:0 0 16px;font-size:0.95rem;line-height:1.6;color:#3d3732;">Start 3 free private root-cause reflections right in your browser (silent text or live 2-way voice), take this topic’s 60-second pattern quiz, or explore our 14-day fillable practicums.</p>' +
+              '<p style="margin:0 0 16px;font-size:0.95rem;line-height:1.6;color:#3d3732;">Take this topic’s 60-second pattern quiz, or explore our 14-day fillable practicums.</p>' +
               '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">' +
-                '<a href="' + coachHref + '" style="background:#7C2D12;color:#fff;border:1.5px solid #7C2D12;border-radius:999px;padding:10px 20px;font-size:0.9rem;font-weight:700;text-decoration:none;display:inline-block;">Reflect Privately with AI Coach (3 Free Turns) &rarr;</a>' +
                 '<a href="' + topicQuizHref + '" style="background:#FFFDF9;color:#191817;border:1.5px solid #D4C3A8;border-radius:999px;padding:10px 18px;font-size:0.9rem;font-weight:700;text-decoration:none;display:inline-block;">' + topicQuizText + ' &rarr;</a>' +
                 '<a href="/practicums.html?utm_source=article_bridge" style="color:#7C2D12;font-size:0.89rem;font-weight:700;text-decoration:underline;padding:6px 4px;display:inline-block;">14-Day Practicums &amp; 6 Free PDFs &rarr;</a>' +
               '</div>';
